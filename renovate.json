@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "nodeVersion in pnpm-workspace.yaml is the Node that dependency engines are checked against. It moves with devEngines.runtime.",
+      "managerFilePatterns": ["/^pnpm-workspace\\.yaml$/"],
+      "matchStrings": ["nodeVersion: (?<currentValue>\\S+)"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "devEngines.runtime and nodeVersion pin the same Node, so they move in one pull request.",
+      "matchDepNames": ["node"],
+      "groupName": "Node runtime"
+    },
+    {
+      "description": "A new Node major is a decision, not an update: it also moves engines, .node-version and @types/node.",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Node's types follow the pinned Node (26). Raise this with the runtime.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "26.x"
+    },
+    {
+      "description": "Moving to 13 is a decision, not an update.",
+      "matchPackageNames": ["pnpm"],
+      "allowedVersions": "12.x"
+    },
+    {
+      "description": "nuxt peers rolldown ~1.2, and Vite 8.3 can't run on 1.3. The rolldown that modules/page-script.ts uses is the one nuxt's peer resolves to. Raise this when nuxt does.",
+      "matchPackageNames": ["rolldown"],
+      "allowedVersions": "~1.2"
+    },
+    {
+      "description": "nuxt-og-image drives @takumi-rs/core, and modules/social-cards.ts relies on its internals.",
+      "matchPackageNames": ["nuxt-og-image", "@takumi-rs/core"],
+      "groupName": "social card renderer",
+      "prBodyNotes": [
+        "`modules/social-cards.ts` relies on nuxt-og-image internals (`#og-image/fonts`, font `absolutePath`/`localPath`, `/_og-static-fonts`, `/_og/s/`), and no test checks a card's font. Look at a generated card before merging."
+      ]
+    },
+    {
+      "description": "app/assets/css/typefaces.css hand-copies Fontsource's unicode-range values.",
+      "matchPackageNames": ["@fontsource/**"],
+      "prBodyNotes": [
+        "Re-check the hand-copied `unicode-range` values in `app/assets/css/typefaces.css` against this release's stylesheets."
+      ]
+    }
+  ]
+}

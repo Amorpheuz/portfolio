@@ -1,0 +1,10 @@
+kind: navigation
+items:
+  - label: Projects
+    to: /projects
+  - label: Posts
+    to: /posts
+  - label: About
+    to: /about
+  - label: Uses
+    to: /uses

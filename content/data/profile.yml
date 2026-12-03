@@ -1,0 +1,25 @@
+kind: profile
+name: Yash Dave
+role: Senior Software Engineer
+employer:
+  label: Harness
+  href: https://www.harness.io/
+portrait:
+  src: /images/yash_512.jpg
+  alt: Photo depicting myself, Yash Dave
+technologies:
+  - Vue.js
+  - NuxtJS
+  - TailwindCSS
+  - React.js
+  - Gatsby
+  - JavaScript
+  - .NET Core
+  - C#
+  - Python
+  - HTML5
+  - CSS3
+  - C
+  - Java
+  - SQL Server
+  - MySQL

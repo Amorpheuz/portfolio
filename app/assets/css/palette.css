@@ -1,0 +1,190 @@
+/**
+ * The palette the site is drawn in, and the framework's tokens mapped onto it.
+ *
+ * The palette is the design system's: a parchment page, warm greys, four Inks and one
+ * Accent, ink blue. It is stated as the design system names it — `surface`, `ink`,
+ * `accent` and the rest — so a page built from the design system's patterns reads the
+ * same names its guidelines use. Nuxt UI's components paint with a token set of their
+ * own, and every colour in that set is pointed at one of these, so an unmigrated
+ * component and a rebuilt page answer from the same eleven colours.
+ *
+ * The values are stated in sRGB because the contrast floors are claims about what the
+ * browser paints, and the eight-bit values are that claim exactly.
+ *
+ * `tests/contracts/palette-contract.test.ts` measures every pairing this file can
+ * produce. What it does not restate is the values themselves: change one and the
+ * contract still asks whether the result clears the floor, not whether the file is
+ * unchanged.
+ */
+
+/**
+ * The neutral ramp the framework's numbered scales resolve through.
+ *
+ * Nuxt UI resolves `--ui-color-neutral-<step>` — and, through the app config, the
+ * primary scale too — from `--color-<name>-<step>`, with a `var()` fallback to a ramp
+ * of its own. Every framework token below is stated from the palette directly, so no
+ * token reaches this ramp; it answers only a component that asks for a numbered step
+ * rather than a role, and exists so that answer is a colour the site already uses.
+ *
+ * Each rung is a neutral the palette states in one mode or the other, ordered from
+ * light to dark. None is invented to fill a gap, which is why the ramp steps unevenly
+ * between the light Grounds and the Inks.
+ */
+@theme static {
+  --color-taupe-50: #faf9f5;  /* light surface-raised */
+  --color-taupe-100: #f5f4ed; /* light surface */
+  --color-taupe-200: #ebe9df; /* light surface-code-inline */
+  --color-taupe-300: #e2dfd3; /* light rule */
+  --color-taupe-400: #a19e93; /* dark ink-subtle */
+  --color-taupe-500: #6b6a64; /* light ink-subtle */
+  --color-taupe-600: #504e49; /* light ink-muted */
+  --color-taupe-700: #3d3d3a; /* light ink-secondary */
+  --color-taupe-800: #2a2a27; /* dark surface-code-inline */
+  --color-taupe-900: #1e1e1c; /* dark surface-raised */
+  --color-taupe-950: #141413; /* light ink, dark surface */
+}
+
+/**
+ * The utilities the palette is reached through where a class has to name it, mapped
+ * onto their tokens the way Nuxt UI maps `bg-muted` and `border-muted` onto theirs.
+ *
+ * A component names a token by using a utility, so a token with no utility over it can
+ * only be reached through an arbitrary value — and an arbitrary value is a class
+ * `tailwind-merge` does not always recognise as replacing the one it is meant to
+ * displace, which would leave the framework's class still on the element and the winner
+ * decided by stylesheet order. Declaring the utilities here puts each replacement in the
+ * same conflict group as what it replaces, so the result is what the class list says.
+ *
+ * The code utility puts the code Ground in the group of the muted Ground it replaces.
+ * The decoration colour gives the prose link's resting underline a name of its own
+ * rather than an arbitrary `decoration-(…)`, which the merge could read as a thickness.
+ *
+ * `inline` because the utility should compile to the token itself: the token's value
+ * changes with the Colour mode, and a non-inline mapping would freeze the indirection
+ * at the wrong end.
+ */
+@theme inline {
+  --background-color-code: var(--ui-bg-code);
+  --text-decoration-color-accent-underline: var(--accent-underline);
+}
+
+/**
+ * Both colour modes, stated whole, appended to the layer Nuxt UI declares its tokens
+ * in so they resolve later in the same cascade.
+ *
+ * Every token is restated rather than only the ones that change, and that is not
+ * thoroughness — it is required. A dark document matches `:root` as well as `.dark`,
+ * and the two selectors carry identical specificity, so a light value left on `:root`
+ * after the framework's `.dark` block wins in dark mode however plainly it reads as a
+ * light-mode declaration. Stating each mode completely is what makes each block mean
+ * what it says.
+ *
+ * Each block states the palette first and then the framework's tokens as references
+ * into it. The mapping follows the design system's usage notes:
+ *
+ * - The framework's five text tiers land on the four Inks. Default and highlighted text
+ *   are both `ink`, because the design sets reading text and headings in the same ink
+ *   and separates them by size and weight rather than by a fifth grey.
+ * - The page is `surface`. The muted and elevated panels are `surface-raised`, the one
+ *   lifted surface. The accented panel is `surface-code-inline`, which is why dimmed
+ *   text on it is the one pairing under the floor: the palette's own notes keep the
+ *   subtlest ink off inline code.
+ * - Every border is the `rule` hairline, except the inverted one, which is `ink`.
+ * - `--ui-primary` is the Accent. It is the token every framework mark of Emphasis
+ *   paints in — a prose link, a focus ring — which is exactly where the design spends
+ *   ink blue. `app.config.ts` leaves the primary *scale* on the neutral ramp, so a
+ *   component asking for a numbered step of it gets a warm grey, not a second hue.
+ *
+ * The palette colour behind all this that is not the site's own choosing is
+ * `surface-code`, the Ground the code block sits on. Code is highlighted with unmodified
+ * VS Code Light+ and Dark+, so the Inks over that Ground belong to a published theme
+ * rather than to this palette. The design puts code on `surface-raised` and says to tune
+ * that Ground, never the theme, when a token misses the floor. Dark+ clears on it, so in
+ * dark the two are the same colour. Light+'s darkest Ink in the corpus, a green, does
+ * not — it reaches 4.37:1 on the raised parchment — so in light the code Ground moves
+ * lighter, to Light+'s own editor white, where it clears at 4.60:1.
+ *
+ * That white is therefore not a colour the site chose. It arrives with the theme, over
+ * the one pairing here whose Inks this palette does not own, and warming it would spend
+ * the margin that clears the theme's darkest Ink. It is the one colour in the palette
+ * that is not Warm, and naming it keeps that exception to the code block alone.
+ */
+@layer theme {
+  :root,
+  :host,
+  .light {
+    --surface: #f5f4ed;
+    --surface-raised: #faf9f5;
+    /* Light+'s own editor background: the raised parchment misses Light+'s green. */
+    --surface-code: #ffffff;
+    --surface-code-inline: #ebe9df;
+    --ink: #141413;
+    --ink-secondary: #3d3d3a;
+    --ink-muted: #504e49;
+    --ink-subtle: #6b6a64;
+    --rule: #e2dfd3;
+    --accent: #1b365d;
+    --accent-underline: #798ba4;
+    --selection: #d7dde5;
+
+    --ui-text-dimmed: var(--ink-subtle);
+    --ui-text-muted: var(--ink-muted);
+    --ui-text-toned: var(--ink-secondary);
+    --ui-text: var(--ink);
+    --ui-text-highlighted: var(--ink);
+    --ui-text-inverted: var(--surface);
+
+    --ui-bg: var(--surface);
+    --ui-bg-muted: var(--surface-raised);
+    --ui-bg-elevated: var(--surface-raised);
+    --ui-bg-accented: var(--surface-code-inline);
+    --ui-bg-inverted: var(--ink);
+
+    --ui-border: var(--rule);
+    --ui-border-muted: var(--rule);
+    --ui-border-accented: var(--rule);
+    --ui-border-inverted: var(--ink);
+
+    --ui-bg-code: var(--surface-code);
+
+    --ui-primary: var(--accent);
+  }
+
+  .dark {
+    --surface: #141413;
+    --surface-raised: #1e1e1c;
+    /* The raised Ground itself: Dark+ clears on it, so the design's choice stands. */
+    --surface-code: #1e1e1c;
+    --surface-code-inline: #2a2a27;
+    --ink: #f0eee6;
+    --ink-secondary: #d9d6cb;
+    --ink-muted: #bdb9ad;
+    --ink-subtle: #a19e93;
+    --rule: #34342f;
+    --accent: #a7bfe1;
+    --accent-underline: #4f6482;
+    --selection: #3a495f;
+
+    --ui-text-dimmed: var(--ink-subtle);
+    --ui-text-muted: var(--ink-muted);
+    --ui-text-toned: var(--ink-secondary);
+    --ui-text: var(--ink);
+    --ui-text-highlighted: var(--ink);
+    --ui-text-inverted: var(--surface);
+
+    --ui-bg: var(--surface);
+    --ui-bg-muted: var(--surface-raised);
+    --ui-bg-elevated: var(--surface-raised);
+    --ui-bg-accented: var(--surface-code-inline);
+    --ui-bg-inverted: var(--ink);
+
+    --ui-border: var(--rule);
+    --ui-border-muted: var(--rule);
+    --ui-border-accented: var(--rule);
+    --ui-border-inverted: var(--ink);
+
+    --ui-bg-code: var(--surface-code);
+
+    --ui-primary: var(--accent);
+  }
+}

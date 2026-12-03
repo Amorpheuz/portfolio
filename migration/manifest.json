@@ -1,0 +1,1482 @@
+{
+  "sourceRevision": "3d5c1731ece1a382cffd2051eec800462f6c31c6",
+  "documents": {
+    "pages": [
+      {
+        "source": "src/pages/index.mdx",
+        "target": "content/pages/index.md",
+        "canonicalRoute": "/"
+      },
+      {
+        "source": "src/pages/about.mdx",
+        "target": "content/pages/about.md",
+        "canonicalRoute": "/about"
+      },
+      {
+        "source": "src/pages/uses.mdx",
+        "target": "content/pages/uses.md",
+        "canonicalRoute": "/uses"
+      },
+      {
+        "source": "src/pages/projects.mdx",
+        "target": "app/pages/projects/index.vue",
+        "canonicalRoute": "/projects"
+      },
+      {
+        "source": "src/pages/posts.mdx",
+        "target": "app/pages/posts/index.vue",
+        "canonicalRoute": "/posts"
+      }
+    ],
+    "projects": [
+      {
+        "source": "src/projects/admission-system.mdx",
+        "target": "content/projects/admission-system.md",
+        "canonicalRoute": "/projects/admission-system"
+      },
+      {
+        "source": "src/projects/commiticons.mdx",
+        "target": "content/projects/commiticons.md",
+        "canonicalRoute": "/projects/commiticons"
+      },
+      {
+        "target": "content/projects/cot.md",
+        "canonicalRoute": "/projects/cot"
+      },
+      {
+        "source": "src/projects/furmiliar.mdx",
+        "target": "content/projects/furmiliar.md",
+        "canonicalRoute": "/projects/furmiliar"
+      },
+      {
+        "source": "src/projects/gadget-cms.mdx",
+        "target": "content/projects/gadget-cms.md",
+        "canonicalRoute": "/projects/gadget-cms"
+      },
+      {
+        "source": "src/projects/intelligent-donor.mdx",
+        "target": "content/projects/intelligent-donor.md",
+        "canonicalRoute": "/projects/intelligent-donor"
+      },
+      {
+        "source": "src/projects/onion-rooting.mdx",
+        "target": "content/projects/onion-rooting.md",
+        "canonicalRoute": "/projects/onion-rooting"
+      },
+      {
+        "target": "content/projects/pin.md",
+        "canonicalRoute": "/projects/pin"
+      }
+    ],
+    "posts": [
+      {
+        "source": "src/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest.mdx",
+        "target": "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md",
+        "canonicalRoute": "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest"
+      },
+      {
+        "source": "src/posts/2019/10/adding-dev-badge-to-github-starter.mdx",
+        "target": "content/posts/adding-dev-badge-to-github-starter.md",
+        "canonicalRoute": "/posts/adding-dev-badge-to-github-starter"
+      },
+      {
+        "source": "src/posts/2019/10/dev-notes-hacktoberfest-week-1.mdx",
+        "target": "content/posts/dev-notes-hacktoberfest-week-1.md",
+        "canonicalRoute": "/posts/dev-notes-hacktoberfest-week-1"
+      },
+      {
+        "source": "src/posts/2019/10/dev-notes-hacktoberfest-week-2-3.mdx",
+        "target": "content/posts/dev-notes-hacktoberfest-week-2-3.md",
+        "canonicalRoute": "/posts/dev-notes-hacktoberfest-week-2-3"
+      },
+      {
+        "source": "src/posts/2020/05/i-have-a-portfolio-now.mdx",
+        "target": "content/posts/i-have-a-portfolio-now.md",
+        "canonicalRoute": "/posts/i-have-a-portfolio-now"
+      },
+      {
+        "source": "src/posts/2020/06/wsl2-setup-dev-to-with-linux-but-on-windows.mdx",
+        "target": "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md",
+        "canonicalRoute": "/posts/wsl2-setup-dev-to-with-linux-but-on-windows"
+      },
+      {
+        "source": "src/posts/2020/08/commiticons-Identify-commits-with-avatars-via-actions.mdx",
+        "target": "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "canonicalRoute": "/posts/commiticons-identify-commits-with-avatars-via-actions"
+      }
+    ]
+  },
+  "canonicalRoutes": [
+    "/",
+    "/about",
+    "/uses",
+    "/projects",
+    "/posts",
+    "/projects/admission-system",
+    "/projects/commiticons",
+    "/projects/cot",
+    "/projects/furmiliar",
+    "/projects/gadget-cms",
+    "/projects/intelligent-donor",
+    "/projects/onion-rooting",
+    "/projects/pin",
+    "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+    "/posts/adding-dev-badge-to-github-starter",
+    "/posts/dev-notes-hacktoberfest-week-1",
+    "/posts/dev-notes-hacktoberfest-week-2-3",
+    "/posts/i-have-a-portfolio-now",
+    "/posts/wsl2-setup-dev-to-with-linux-but-on-windows",
+    "/posts/commiticons-identify-commits-with-avatars-via-actions"
+  ],
+  "legacyAliases": [
+    {
+      "from": "/documents/YashDave.pdf",
+      "to": "/resume.pdf",
+      "status": 308
+    },
+    {
+      "from": "/documents/YashDave.txt",
+      "to": "/resume.md",
+      "status": 308
+    },
+    {
+      "from": "/resume",
+      "to": "/resume.pdf",
+      "status": 308
+    },
+    {
+      "from": "/about/",
+      "to": "/about",
+      "status": 308
+    },
+    {
+      "from": "/uses/",
+      "to": "/uses",
+      "status": 308
+    },
+    {
+      "from": "/projects/",
+      "to": "/projects",
+      "status": 308
+    },
+    {
+      "from": "/posts/",
+      "to": "/posts",
+      "status": 308
+    },
+    {
+      "from": "/projects/admission-system/",
+      "to": "/projects/admission-system",
+      "status": 308
+    },
+    {
+      "from": "/projects/commiticons/",
+      "to": "/projects/commiticons",
+      "status": 308
+    },
+    {
+      "from": "/projects/furmiliar/",
+      "to": "/projects/furmiliar",
+      "status": 308
+    },
+    {
+      "from": "/projects/gadget-cms/",
+      "to": "/projects/gadget-cms",
+      "status": 308
+    },
+    {
+      "from": "/projects/intelligent-donor/",
+      "to": "/projects/intelligent-donor",
+      "status": 308
+    },
+    {
+      "from": "/projects/onion-rooting/",
+      "to": "/projects/onion-rooting",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest",
+      "to": "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest/",
+      "to": "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/09/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+      "to": "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/09/setting-up-dev-on-manjaro-linux-for-hacktoberfest/",
+      "to": "/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/adding-dev-badge-to-github-starter",
+      "to": "/posts/adding-dev-badge-to-github-starter",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/adding-dev-badge-to-github-starter/",
+      "to": "/posts/adding-dev-badge-to-github-starter",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/dev-notes-hacktoberfest-week-1",
+      "to": "/posts/dev-notes-hacktoberfest-week-1",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/dev-notes-hacktoberfest-week-1/",
+      "to": "/posts/dev-notes-hacktoberfest-week-1",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/dev-notes-hacktoberfest-week-2-3",
+      "to": "/posts/dev-notes-hacktoberfest-week-2-3",
+      "status": 308
+    },
+    {
+      "from": "/posts/2019/10/dev-notes-hacktoberfest-week-2-3/",
+      "to": "/posts/dev-notes-hacktoberfest-week-2-3",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/05/i-have-a-portfolio-now",
+      "to": "/posts/i-have-a-portfolio-now",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/05/i-have-a-portfolio-now/",
+      "to": "/posts/i-have-a-portfolio-now",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/06/wsl2-setup-dev-to-with-linux-but-on-windows",
+      "to": "/posts/wsl2-setup-dev-to-with-linux-but-on-windows",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/06/wsl2-setup-dev-to-with-linux-but-on-windows/",
+      "to": "/posts/wsl2-setup-dev-to-with-linux-but-on-windows",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/08/commiticons-Identify-commits-with-avatars-via-actions",
+      "to": "/posts/commiticons-identify-commits-with-avatars-via-actions",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/08/commiticons-Identify-commits-with-avatars-via-actions/",
+      "to": "/posts/commiticons-identify-commits-with-avatars-via-actions",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/08/commiticons-identify-commits-with-avatars-via-actions",
+      "to": "/posts/commiticons-identify-commits-with-avatars-via-actions",
+      "status": 308
+    },
+    {
+      "from": "/posts/2020/08/commiticons-identify-commits-with-avatars-via-actions/",
+      "to": "/posts/commiticons-identify-commits-with-avatars-via-actions",
+      "status": 308
+    }
+  ],
+  "publishedResumes": [
+    {
+      "source": "resume/website-1page-2026.pdf",
+      "publicPath": "/resume.pdf",
+      "mediaType": "application/pdf",
+      "indexable": true,
+      "sha256": "b6e8b13756ece453646288d3a33ad853d7deb8745bcd174be7853266eeec5416"
+    },
+    {
+      "source": "resume/website-1page-2026.md",
+      "publicPath": "/resume.md",
+      "mediaType": "text/markdown",
+      "indexable": false,
+      "sha256": "bc01ea8098d93e982b5fdcbc430d5e60dac2239e17a059361b149003bd58310b"
+    }
+  ],
+  "testFixtures": [
+    {
+      "target": "content/posts/draft-output-probe.md",
+      "reason": "Unpublished draft fixture, not authored source content. It exercises draft exclusion through the real content pipeline and must never appear in generated public output."
+    }
+  ],
+  "localAssets": [
+    {
+      "source": "static/images/yash_512.jpg",
+      "target": "public/images/yash_512.jpg",
+      "sha256": "164c7325e095070f4006516df6176b1ef6c7eb1d22cfa1900caa2931e2bf9719"
+    },
+    {
+      "source": "static/images/project-images/admission-dashboard.jpg",
+      "target": "public/images/projects/admission-system/admission-dashboard.jpg",
+      "sha256": "d9d8dd7f964b38be689f8fe964f3539eea4be3dac420d2d66732cb3951fee6b5"
+    },
+    {
+      "source": "static/images/project-images/admission-general.jpg",
+      "target": "public/images/projects/admission-system/admission-general.jpg",
+      "legacySha256": "e9e0d56725ef54f0abc060ec9b382f745d37c87b1a34464a019393babf0d4423",
+      "redaction": "A classmate's email address in the page header is painted over. The legacy bytes published a third party's personal address.",
+      "sha256": "5116ce55bb36fbcc3385396e5498d099fa47db156ae52652a70e58ccbf594ed8"
+    },
+    {
+      "source": "static/images/project-images/admission-login.jpg",
+      "target": "public/images/projects/admission-system/admission-login.jpg",
+      "sha256": "93c06facd2c455fd41ae1b69a1ac708acfe0fb4836bc3d6ad79320429be84424"
+    },
+    {
+      "source": "static/images/project-images/furmiliar-detail.png",
+      "target": "public/images/projects/furmiliar/furmiliar-detail.png",
+      "sha256": "265d4c953ba0d5768affa55b0b85faf420c2709cc47dddc705305caed5112556"
+    },
+    {
+      "source": "static/images/project-images/furmiliar-general.png",
+      "target": "public/images/projects/furmiliar/furmiliar-general.png",
+      "sha256": "765d867bd01be82a9fe71d0fb3a4cf318a53214fe9c5109a2fe68765ee2d6a03"
+    },
+    {
+      "source": "static/images/project-images/gadgetcms-admin.jpg",
+      "target": "public/images/projects/gadget-cms/gadgetcms-admin.jpg",
+      "sha256": "a23b1a853dfcb715477a655b3a4649bc6e3987017ba7ce3f9d74bd385565795c"
+    },
+    {
+      "source": "static/images/project-images/gadgetcms-articles.jpg",
+      "target": "public/images/projects/gadget-cms/gadgetcms-articles.jpg",
+      "sha256": "36177f5185030a0310fcde9acbed0a555d4fcad5600b3e0e67d06e071f5ca2fa"
+    },
+    {
+      "source": "static/images/project-images/gadgetcms-compare.jpg",
+      "target": "public/images/projects/gadget-cms/gadgetcms-compare.jpg",
+      "sha256": "743b53b90c2d577a2fd6affabafe0e60b2f8ee64d04d5cb5d29890f74b77d080"
+    },
+    {
+      "source": "static/images/project-images/gadgetcms-dashboard.jpg",
+      "target": "public/images/projects/gadget-cms/gadgetcms-dashboard.jpg",
+      "sha256": "0d916f140515aeca786da96ce8961432c9266cdee457778c512c97faba1c59a8"
+    },
+    {
+      "source": "static/images/project-images/donation-home.jpg",
+      "target": "public/images/projects/intelligent-donor/donation-home.jpg",
+      "sha256": "cda0a091e2f18de24d7ed7e4564e80762f12681c69bb1c30664068de8ba0e106"
+    },
+    {
+      "source": "static/images/project-images/donation-login.jpg",
+      "target": "public/images/projects/intelligent-donor/donation-login.jpg",
+      "sha256": "dd0a9e12aff88b7a9129315783c390fda2075dc0fefd6753a172fbb18f5c83ac"
+    },
+    {
+      "source": "static/images/project-images/donation-pwa.jpg",
+      "target": "public/images/projects/intelligent-donor/donation-pwa.jpg",
+      "sha256": "edac7a7c8c60945479d757988f1c854071b621e88bcf74e32fba0af669bf9466"
+    }
+  ],
+  "repositoryAssets": [
+    {
+      "target": "public/favicon.ico",
+      "replaces": "static/images/favicon.ico",
+      "drawnBy": "scripts/render-site-mark.ts",
+      "reason": "Drawn by this repository rather than carried over from the Legacy deployment, and committed because it does not change when the content does. It was a migrated asset until ticket 13's sweep found the mark still in the pre-redesign navy and pink; its bytes are deliberately no longer the legacy site's, which is why it is not a local asset. site-mark.contract.ts states what it is drawn from.",
+      "sha256": "ebd865a71e3a9a650d3288a0ec6471c9bfc3e7f5d11fb103e05f0d348b17c52e"
+    },
+    {
+      "target": "public/images/favicon-16x16.png",
+      "replaces": "static/images/favicon-16x16.png",
+      "drawnBy": "scripts/render-site-mark.ts",
+      "reason": "Drawn by this repository rather than carried over from the Legacy deployment, and committed because it does not change when the content does. It was a migrated asset until ticket 13's sweep found the mark still in the pre-redesign navy and pink; its bytes are deliberately no longer the legacy site's, which is why it is not a local asset. site-mark.contract.ts states what it is drawn from.",
+      "sha256": "fc322dbe76ca82ba970217e8ede9f14f81a875de185dfb0f00660ef9c5b25d60"
+    },
+    {
+      "target": "public/images/favicon-32x32.png",
+      "replaces": "static/images/favicon-32x32.png",
+      "drawnBy": "scripts/render-site-mark.ts",
+      "reason": "Drawn by this repository rather than carried over from the Legacy deployment, and committed because it does not change when the content does. It was a migrated asset until ticket 13's sweep found the mark still in the pre-redesign navy and pink; its bytes are deliberately no longer the legacy site's, which is why it is not a local asset. site-mark.contract.ts states what it is drawn from.",
+      "sha256": "0ec672a0534529e326069caa057abb6df745d418b67c8186afecfbeff83120d4"
+    },
+    {
+      "target": "public/images/favicon-64x64.png",
+      "replaces": "static/images/favicon-64x64.png",
+      "drawnBy": "scripts/render-site-mark.ts",
+      "reason": "Drawn by this repository rather than carried over from the Legacy deployment, and committed because it does not change when the content does. It was a migrated asset until ticket 13's sweep found the mark still in the pre-redesign navy and pink; its bytes are deliberately no longer the legacy site's, which is why it is not a local asset. site-mark.contract.ts states what it is drawn from.",
+      "sha256": "f25dec7d9b076aab3d0726054879da1209b509492f3ab5853ce482d19d2dbcd9"
+    },
+    {
+      "target": "public/images/favicon-128x128.png",
+      "replaces": "static/images/favicon-128x128.png",
+      "drawnBy": "scripts/render-site-mark.ts",
+      "reason": "Drawn by this repository rather than carried over from the Legacy deployment, and committed because it does not change when the content does. It was a migrated asset until ticket 13's sweep found the mark still in the pre-redesign navy and pink; its bytes are deliberately no longer the legacy site's, which is why it is not a local asset. site-mark.contract.ts states what it is drawn from.",
+      "sha256": "6c8ec52695f54558c26c3870dadca40f93a5bbbaa259642b672bdb5d9798c006"
+    }
+  ],
+  "remoteMedia": [
+    {
+      "sourceUrl": "https://i.imgur.com/eXBR3hs.gif",
+      "target": "public/images/imported/commiticons/commiticons-demo.gif",
+      "publicUrl": "/images/imported/commiticons/commiticons-demo.gif",
+      "sourceDocument": "src/projects/commiticons.mdx",
+      "retrievedAt": "2026-08-18",
+      "legacySha256": "46eb92a22ca2984f2d794cc91e6a0973ae4c6c55d5c05abbd4124a707aac045a",
+      "redaction": "The commit-email dropdown in the first 52 frames is painted over, hiding a personal address the site does not publish.",
+      "sha256": "d3afe9d2e41985c84ada4beb46af50e69b769cd8e858c87175ae69e6afa78fe9"
+    },
+    {
+      "sourceUrl": "https://media.giphy.com/media/l0He4nkyI5cMhXzvW/giphy.gif",
+      "target": "public/images/imported/posts/manjaro/personal-requirements.gif",
+      "publicUrl": "/images/imported/posts/manjaro/personal-requirements.gif",
+      "sourceDocument": "src/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "948aa369c69497eeddd3613bea97718978c4405b04c81e4b700fade18c84a9be"
+    },
+    {
+      "sourceUrl": "https://media.giphy.com/media/7JTpNYu7oYGX98KJkL/giphy.gif",
+      "target": "public/images/imported/posts/manjaro/almost-done.gif",
+      "publicUrl": "/images/imported/posts/manjaro/almost-done.gif",
+      "sourceDocument": "src/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "5e16b5afe09effa5879bbcdf73f97eaa57b61d290dc38a0489354509ae3a8b53"
+    },
+    {
+      "sourceUrl": "https://media.giphy.com/media/5p2wQFyu8GsFO/giphy.gif",
+      "target": "public/images/imported/posts/manjaro/amazing.gif",
+      "publicUrl": "/images/imported/posts/manjaro/amazing.gif",
+      "sourceDocument": "src/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "01842480e54d783024e66d3e8d49221ba6d2503a049eaee47c8674a2ad0c657f"
+    },
+    {
+      "sourceUrl": "https://thepracticaldev.s3.amazonaws.com/i/kbcx46vvdllb4bx62qki.png",
+      "target": "public/images/imported/posts/adding-dev-badge/dev-badge.png",
+      "publicUrl": "/images/imported/posts/adding-dev-badge/dev-badge.png",
+      "sourceDocument": "src/posts/2019/10/adding-dev-badge-to-github-starter.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "37c89719b80eb6e0b7a489840644369ea3bd506e615f33ed6cbda6d5611e004e"
+    },
+    {
+      "sourceUrl": "https://media.giphy.com/media/MWYbIyPpTXYVa/giphy.gif",
+      "target": "public/images/imported/posts/portfolio-announcement/excited.gif",
+      "publicUrl": "/images/imported/posts/portfolio-announcement/excited.gif",
+      "sourceDocument": "src/posts/2020/05/i-have-a-portfolio-now.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "9363946dbfa8de170ba1cf5b6bf2f1cebf13bafb29255774f71430929e35767d"
+    },
+    {
+      "sourceUrl": "https://media.giphy.com/media/YLHwkqayc1j7a/giphy.gif",
+      "target": "public/images/imported/posts/portfolio-announcement/long-list.gif",
+      "publicUrl": "/images/imported/posts/portfolio-announcement/long-list.gif",
+      "sourceDocument": "src/posts/2020/05/i-have-a-portfolio-now.mdx",
+      "retrievedAt": "2026-08-18",
+      "sha256": "e7adb3d63373adf402e12b8a387270e64aaa0b23fe70bf982709ce95a6d9be79"
+    }
+  ],
+  "generatedAssets": [
+    {
+      "target": "_og/",
+      "generator": "nuxt-og-image and modules/social-cards.ts, from app/components/OgImage/SocialCard.takumi.vue",
+      "reason": "The Social card every canonical route carries, drawn into the generated tree at build time rather than committed. social-card.contract.ts owns its size, format, palette, type and published path; modules/social-cards.ts gives the renderer the vendored Noto Serif the site itself is set in, and republishes each drawn card under the name of the page it belongs to."
+    },
+    {
+      "target": "_img/",
+      "generator": "modules/image-delivery.ts, from the committed images under public/images",
+      "reason": "Every picture a Published detail's body renders, re-encoded into the one modern format and the widths the reading column actually uses. The committed file stays the published fallback and is what each variant is measured against, so these are derived from the local assets above rather than supplied by a source. image-delivery.contract.ts owns the widths, the format and the rule that a derivative heavier than its source is never published."
+    }
+  ],
+  "externalDestinations": [
+    {
+      "href": "http://docs.dev.to/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://aur.archlinux.org/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://aur.archlinux.org/packages/google-chrome/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://aur.archlinux.org/packages/visual-studio-code-bin/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://avatars.dicebear.com/",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://bloggingfordevs.com/",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://classic.yarnpkg.com/lang/en/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://claude.com/product/claude-code",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://cli.github.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://code.visualstudio.com/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://code.visualstudio.com/blogs/2019/09/03/wsl2#_whats-changing-in-wsl-2",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://code.visualstudio.com/remote-tutorials/wsl/getting-started",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://cot.run/",
+      "sources": [
+        "content/projects/cot.md"
+      ]
+    },
+    {
+      "href": "https://d2fltix0v2e0sb.cloudfront.net/dev-badge.svg",
+      "sources": [
+        "content/posts/adding-dev-badge-to-github-starter.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/_akshaym",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/amorpheuz",
+      "sources": [
+        "content/data/site.yml",
+        "content/data/socials.yml",
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/devteam/announcing-the-github-actions-hackathon-on-dev-3ljn",
+      "sources": [
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/devteam/you-can-now-generate-self-hostable-static-blogs-right-from-your-dev-content-via-stackbit-7a5",
+      "sources": [
+        "content/posts/adding-dev-badge-to-github-starter.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/maestromac",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/nickytonline",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/nickytonline/do-you-have-a-uses-page-5b82",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://dev.to/rhymes",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md",
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://devfolio.co/submissions/the-onion-rooting",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://discord.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/backend/auth-github/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/installation/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/installation/linux/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/installation/linux/#installing-dev",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/installation/postgresql/#configuration",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://docs.dev.to/installation/windows/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://docs.github.com/en",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://docs.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://docs.github.com/en/rest",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://docs.github.com/en/rest/reference/repos#create-a-commit-comment",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://docs.microsoft.com/en-us/windows/wsl/install-win10",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://drive.google.com/open?id=1sSeiLPdNX7hlP8-hpZWnKIInkDCWMBwX",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://en.wikipedia.org/wiki/Carriage_return#Computers",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://en.wikipedia.org/wiki/Newline#In_programming_languages",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://en.wikipedia.org/wiki/Tr_(Unix)",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://flatpak.org/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://furmiliar.amorpheuz.dev/",
+      "sources": [
+        "content/projects/furmiliar.md"
+      ]
+    },
+    {
+      "href": "https://gatsby-theme-terminal.netlify.app/",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://geekhack.org/index.php?topic=124118.0",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://ghostty.org/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://git-scm.com/docs/gitignore",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz",
+      "sources": [
+        "content/data/site.yml"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/",
+      "sources": [
+        "content/data/socials.yml"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/AdmissionSysMain",
+      "sources": [
+        "content/projects/admission-system.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/BloodDonation",
+      "sources": [
+        "content/projects/intelligent-donor.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/Commiticons",
+      "sources": [
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/Commiticons/blob/main/.github/workflows/commiticons.yml",
+      "sources": [
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/Commiticons/issues/new",
+      "sources": [
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/fur-miliar",
+      "sources": [
+        "content/projects/furmiliar.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/gadgetcms",
+      "sources": [
+        "content/projects/gadget-cms.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/mozfam-app",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://github.com/AyushBherwani1998",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://github.com/DiceBear/avatars",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Schniz/fnm",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/actions/checkout",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/cot-intelligence/cot",
+      "sources": [
+        "content/projects/cot.md"
+      ]
+    },
+    {
+      "href": "https://github.com/github/personal-website",
+      "sources": [
+        "content/posts/adding-dev-badge-to-github-starter.md"
+      ]
+    },
+    {
+      "href": "https://github.com/jesseduffield/lazygit",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/junegunn/fzf",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/microsoft/terminal",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/mishamyrt/Lilex",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/nvm-sh/nvm",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://github.com/obitodarky",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://github.com/priyank04",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://github.com/rbenv/rbenv",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://github.com/rbenv/rbenv-installer#rbenv-installer",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://github.com/rouge-ruby/rouge",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://github.com/sharkdp/bat",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md",
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/blob/master/.nvmrc",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/issues/3777",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/issues/4101",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/issues/4382",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4155",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4303",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4318",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4319",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4320",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4329",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4446",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/thepracticaldev/dev.to/pull/4466",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://github.com/vinifmor/bauh",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://github.com/vmg/redcarpet",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://github.dev/",
+      "sources": [
+        "content/posts/adding-dev-badge-to-github-starter.md"
+      ]
+    },
+    {
+      "href": "https://hacktoberfest.digitalocean.com/",
+      "sources": [
+        "content/posts/adding-dev-badge-to-github-starter.md"
+      ]
+    },
+    {
+      "href": "https://help.github.com/en/github/getting-started-with-github/fork-a-repo",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://icanhazdadjoke.com/",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://icanhazdadjoke.com/api",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://imagemagick.org/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://imagemagick.org/script/install-source.php",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://just.systems/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://learn.microsoft.com/en-us/windows/wsl/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://manjaro.org/download/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://manjaro.org/support/userguide/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://monokai.pro/zed",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://nodejs.org/en/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://novelkeys.com/products/cherry-industrial-keys",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://novelkeys.com/products/gmk-cyl-hi-viz-keycaps",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://openai.com/codex/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://opencode.ai/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://pin.actsense.dev/",
+      "sources": [
+        "content/projects/pin.md"
+      ]
+    },
+    {
+      "href": "https://pnpm.io/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://redis.io/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://regex101.com/",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-1.md"
+      ]
+    },
+    {
+      "href": "https://shottr.cc/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://singakbd.com/pages/kohaku-65-gallery",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://snapcraft.io/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://starship.rs/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://store.steampowered.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://swagkeys.com/products/sw-eave65",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://twitter.com/Amorpheuz",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md",
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://twitter.com/Amorpheuz/",
+      "sources": [
+        "content/data/socials.yml"
+      ]
+    },
+    {
+      "href": "https://twitter.com/PaulieScanlon/",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://twitter.com/amorpheuz",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://twitter.com/monicalent",
+      "sources": [
+        "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://twitter.com/wesbos",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://uses.tech/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.benq.com/en-in/monitor/home/gw2790qt.html",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.canva.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.elastic.co/elasticsearch/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://www.elgato.com/ww/en/p/stream-deck-neo",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.gateron.com/products/gateron-cream-soda-switch-set",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.gnu.org/software/sed/manual/sed.html",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://www.google.com/chrome/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.hanselman.com/blog/CarriageReturnsAndLineFeedsWillUltimatelyBiteYouSomeGitTips.aspx",
+      "sources": [
+        "content/posts/commiticons-identify-commits-with-avatars-via-actions.md",
+        "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://www.harness.io/",
+      "sources": [
+        "content/data/profile.yml",
+        "content/pages/about.md",
+        "content/pages/index.md"
+      ]
+    },
+    {
+      "href": "https://www.insta360.com/product/insta360-link2",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.keychron.com/products/keychron-m3-mini-wireless-mouse-metal-edition",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.lg.com/in/monitors/gaming/27gr75q-b/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.lg.com/in/monitors/uhd-4k-5k/32un880-b/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.linkedin.com/in/Amorpheuz/",
+      "sources": [
+        "content/data/site.yml",
+        "content/data/socials.yml"
+      ]
+    },
+    {
+      "href": "https://www.logitech.com/en-gb/shop/p/c920-pro-hd-webcam",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.logitech.com/en-in/shop/p/mx-master-3s.910-006561",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.microcenter.com/product/668540/inland-sk473-desktop-speakers-usb-20-powered-6w-computer-speaker-for-pc-and-laptop-black",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://www.mozilla.org/en-US/firefox/developer/",
+      "sources": [
+        "content/posts/dev-notes-hacktoberfest-week-2-3.md"
+      ]
+    },
+    {
+      "href": "https://www.nerdfonts.com/font-downloads",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.postgresql.org/download/linux/",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://www.raycast.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.roland.com/global/products/boompro_x/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.ruby-lang.org/en/",
+      "sources": [
+        "content/posts/wsl2-setup-dev-to-with-linux-but-on-windows.md"
+      ]
+    },
+    {
+      "href": "https://www.sony.co.in/electronics/headband-headphones/wh-1000xm4",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.spotify.com/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.ugreen.com/en-sg/products/sg-55325",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.ugreenindia.com/products/ugreen-5gbps-usb-c-switch-2-pcs-sharing-4-usb-devices-for-2-computers-sharing-keyboard-mouse-webcam-printer-with-2-usb-c-data-cables-and-remote-25098",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.youtube.com/watch?v=LaepFJ_s-4w&feature=emb_title",
+      "sources": [
+        "content/projects/onion-rooting.md"
+      ]
+    },
+    {
+      "href": "https://x.com/Amorpheuz",
+      "sources": [
+        "content/data/site.yml"
+      ]
+    },
+    {
+      "href": "https://yarnpkg.com/en/docs/install#arch-stable",
+      "sources": [
+        "content/posts/setting-up-dev-on-manjaro-linux-for-hacktoberfest.md"
+      ]
+    },
+    {
+      "href": "https://zed.dev/",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://zed.dev/docs/ai/agent-panel",
+      "sources": [
+        "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "mailto:connect@amorpheuz.dev",
+      "sources": [
+        "content/data/socials.yml"
+      ]
+    }
+  ],
+  "declaredMissingRoutes": [
+    "/resume.txt",
+    "/resume.pdf/",
+    "/resume.md/",
+    "/Resume.pdf",
+    "/documents/yashdave.pdf",
+    "/documents/yashdave.txt",
+    "/documents/YashDave.pdf/",
+    "/documents/YashDave.txt/",
+    "/Documents/YashDave.pdf",
+    "/documents/resume.pdf",
+    "/About",
+    "/PROJECTS",
+    "/projects/Intelligent-Donor",
+    "/posts/setting-up-DEV-on-manjaro-linux-for-hacktoberfest",
+    "/posts/commiticons-Identify-commits-with-avatars-via-actions",
+    "/posts/2019/09/setting-up-DEV-on-manjaro-linux-for-hacktoberfest.html",
+    "/dev-404-page",
+    "/dummy-page",
+    "/dummy-page/"
+  ],
+  "deindexedArtifacts": [
+    "/404",
+    "/404.html",
+    "/200",
+    "/200.html"
+  ]
+}

@@ -1,0 +1,122 @@
+name: ci
+
+# A branch is gated by its pull request, so a push runs the gate only on main. Every
+# push to a branch with an open pull request would otherwise run it twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Superseded pushes to a PR are cancelled; every run on main finishes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The version comes from `packageManager` in package.json, so it is stated once:
+      # the action fails the job when a second copy here disagrees with it.
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium for generated browser checks
+        run: pnpm exec playwright install --with-deps chromium
+
+      # The Discovery mode is declared rather than inferred, and an environment that
+      # declares nothing resolves preview. This gate names production because it is the
+      # run that has to prove the artifact the deploy pipeline ships.
+      - name: Run complete CI gate
+        timeout-minutes: 10
+        env:
+          PORTFOLIO_DISCOVERY: production
+        # shell: bash adds pipefail, so tee does not mask a failing gate.
+        shell: bash
+        run: pnpm run ci 2>&1 | tee "$RUNNER_TEMP/ci.log"
+
+      # The log tail goes on the run page, which costs no storage. It is enough to see
+      # what failed; the artifact below is for the screenshots a failure needs.
+      - name: Summarize failure
+        if: failure()
+        shell: bash
+        run: |
+          [ -f "$RUNNER_TEMP/ci.log" ] || exit 0
+          {
+            echo "### CI gate failed"
+            echo
+            echo "Failing lines:"
+            echo '```'
+            grep -nE "✘|FAIL|Error:|error TS|✖" "$RUNNER_TEMP/ci.log" | head -40 || true
+            echo '```'
+            echo "Last 60 lines:"
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/ci.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The usability gate's screenshots and accessibility results are for debugging a
+      # failure, so only a failing run keeps them, for a day. A passing run reproduces
+      # them locally with `pnpm run ci`.
+      #
+      # wrangler's own log rides along because when the preview server died mid-run it
+      # printed an empty error and pointed only at this file. The path is spelled out:
+      # upload-artifact does not expand `~`, and a log that silently fails to upload is
+      # the one a crash needed. Being outside the workspace, it moves the artifact's root
+      # to /home/runner, so the other evidence unpacks under work/<repo>/<repo>/.
+      - name: Retain browser verification evidence
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-verification-evidence
+          path: |
+            playwright-report
+            test-results/screenshots
+            test-results/accessibility
+            /home/runner/.config/.wrangler/logs
+          retention-days: 1
+          if-no-files-found: ignore
+
+  # A pass makes the branch's earlier failure evidence stale, so it goes now rather than
+  # waiting out its day of retention. It is its own job so that the gate, which runs
+  # dependency scripts, never holds a token that can delete artifacts. A fork's token is
+  # read-only, so a fork's pull request skips it.
+  cleanup:
+    needs: ci
+    if: >-
+      success() && (github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      # Housekeeping must not turn a passing run red.
+      - continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=browser-verification-evidence&per_page=100" \
+            --paginate --jq '.artifacts[] | select(.workflow_run.head_branch == $ENV.BRANCH and .workflow_run.head_repository_id == .workflow_run.repository_id and (.expired | not)) | .id' |
+            xargs -r -I{} gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/{}"

@@ -1,0 +1,17 @@
+kind: socials
+links:
+  - id: email
+    label: Email
+    href: mailto:connect@amorpheuz.dev
+  - id: github
+    label: GitHub
+    href: https://github.com/Amorpheuz/
+  - id: linkedin
+    label: LinkedIn
+    href: https://www.linkedin.com/in/Amorpheuz/
+  - id: dev
+    label: DEV
+    href: https://dev.to/amorpheuz
+  - id: x
+    label: X
+    href: https://twitter.com/Amorpheuz/

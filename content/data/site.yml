@@ -1,0 +1,12 @@
+kind: site
+name: Yash Dave
+description: Portfolio, projects, and technical writing by Yash Dave, a software engineer.
+owner: Yash Dave
+url: https://amorpheuz.dev
+language: en
+creatorHandle: '@Amorpheuz'
+profiles:
+  - https://github.com/Amorpheuz
+  - https://www.linkedin.com/in/Amorpheuz/
+  - https://x.com/Amorpheuz
+  - https://dev.to/amorpheuz

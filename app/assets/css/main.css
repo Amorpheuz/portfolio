@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./typefaces.css";
+@import "./palette.css";
+@source "../../../content/**/*";
+
+/*
+ * One serif per page and a monospace for code. Georgia follows Noto Serif because it is
+ * the serif every visitor already has, so text set before the web fonts arrive keeps
+ * the page's character. A partner family for another script joins between the two, so
+ * Latin stays in Noto Serif and Georgia stays the fallback. The faces themselves are
+ * declared in `typefaces.css`.
+ */
+@theme {
+  --font-serif: "Noto Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --default-font-family: var(--font-serif);
+  --default-mono-font-family: var(--font-mono);
+}
+
+/*
+ * The frame every page sits in: a 200px hanging margin, a 48px gutter and the 624px
+ * reading column, 872px in all, centred. Below 920px, which is the frame plus two
+ * 24px gutters, the margin folds and the page becomes the reading column alone,
+ * centred; below 600px that column keeps a 20px gutter either side. Media queries
+ * cannot read custom properties, so the two breakpoints are spelled where they apply.
+ */
+:root {
+  --column-margin: 200px;
+  --column-gutter: 48px;
+  --column-text: 624px;
+  --page-width: calc(var(--column-margin) + var(--column-gutter) + var(--column-text));
+  --touch-target: 44px;
+  /*
+   * Where the reading column starts, for an element that sits in the text column
+   * without joining the margin grid — a pager, an empty collection's one sentence. It
+   * folds to nothing with the margin, so those elements state it once and say nothing
+   * about the breakpoint.
+   */
+  --column-indent: calc(var(--column-margin) + var(--column-gutter));
+}
+
+@media (max-width: 919px) {
+  :root {
+    --column-indent: 0px;
+  }
+}
+
+/*
+ * The design system's spacing scale, named as its tokens are, so a distance the system
+ * names reads as that name rather than as a number: `space-40` is a page title to the
+ * body under it, `space-48` Home's opening sentence to the introduction.
+ */
+:root {
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-52: 52px;
+  --space-72: 72px;
+  --space-96: 96px;
+  --space-104: 104px;
+}
+
+/*
+ * How tall the line the page opens with stands, whether it holds the shell's
+ * navigation or only the site name on the Missing route. Both headers read it, so the
+ * top of one page cannot drift from the top of another.
+ */
+:root {
+  --header-height: 72px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --header-height: 56px;
+  }
+}
+
+/*
+ * How far below the header a page's first line starts: the design system's `space-96`
+ * on the full frame, `space-48` once the margin folds, and `space-40` on a phone. Every
+ * page reads it, whether it stacks sections or is a Published detail opening with its
+ * way back, so no page starts closer to the header than another at the same width.
+ */
+:root {
+  --page-top: var(--space-96);
+}
+
+@media (max-width: 919px) {
+  :root {
+    --page-top: var(--space-48);
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page-top: var(--space-40);
+  }
+}
+
+/*
+ * CodeBlock's padding, 18px by 22px and 16px by 18px on phones. The `pre` recipe in
+ * `app.config.ts` pads the block with it and a marked line reaches out by it, so the
+ * two cannot disagree at any width.
+ */
+:root {
+  --code-block-padding-block: 18px;
+  --code-block-padding-inline: 22px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --code-block-padding-block: 16px;
+    --code-block-padding-inline: 18px;
+  }
+}
+
+.frame {
+  width: min(var(--page-width), 100%);
+  margin-inline: auto;
+}
+
+@media (max-width: 919px) {
+  .frame {
+    width: min(var(--column-text), 100% - 40px);
+  }
+}
+
+/*
+ * The shapes every page architecture is built from. They live here, rather than in the
+ * component that first needed each, because the callers share no ancestor and no
+ * component owns them: the frame above is reached the same way, as a class the markup
+ * opts into.
+ */
+
+/*
+ * A plain link — a list title, the navigation, the footer, a name in a definition list.
+ * Inherited ink with no underline at rest, the Accent with its underline on hover. A
+ * prose link is the other way round and is the framework's, in `app.config.ts`.
+ *
+ * Unlayered, so it wins over the framework's prose link where a page marks one plain.
+ */
+.plain-link {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+.plain-link:hover {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--accent-underline);
+}
+
+/*
+ * The site's name, which is how every page is left for Home: the first thing in the
+ * shell's header, and the whole of the Missing route's. It is a plain link besides, so
+ * a caller marks it both. On a phone it grows to the touch target inside a header that
+ * is already taller than one, so nothing moves to make room for it.
+ */
+.site-name {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+@media (max-width: 599px) {
+  .site-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}
+
+/*
+ * The way out of a page that has one: "Back to Projects" above a Published detail's
+ * title, "Back to Home" under the Missing route's message. A plain link in the
+ * navigation's ink, at the size of a note rather than of the prose, and a 44px target
+ * on a phone. Where it sits is the caller's business; this is what it reads like.
+ */
+.back-link {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 599px) {
+  .back-link {
+    padding: 10px 0;
+  }
+}
+
+/*
+ * The page's one structural idea: the 200px hanging margin beside the reading column,
+ * the two aligned on their first baseline. Below 920px the margin folds away and the
+ * grid becomes the reading column alone; what the rows then need between them differs
+ * by caller, so each states its own `row-gap`.
+ */
+.margin-grid {
+  display: grid;
+  grid-template-columns: var(--column-margin) minmax(0, 1fr);
+  column-gap: var(--column-gutter);
+  align-items: baseline;
+}
+
+@media (max-width: 919px) {
+  .margin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * The name that hangs in the margin: a MarginSection's `h2`, and on Home the words that
+ * name the introduction's two paragraphs without making them sections. One look for
+ * both, whatever element carries it, so the margin reads as one column of names.
+ */
+.margin-name {
+  grid-column: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  /* A section is named by a word everywhere but the Collection index, where it is a year. */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/*
+ * The page's one large line. A page states its own `margin` and `text-wrap`: how far
+ * the line stands off what follows it depends on whether a lede or a section comes
+ * next, and a title balances where a sentence reads better ragged.
+ *
+ * Two spellings for one rule, because a page architecture that writes its own markup
+ * names the line and one rendering an authored document cannot: `.page-opening` marks
+ * the element the document's `h1` arrives inside. `:where` keeps that form at the
+ * weight of a single class, so either caller can still overrule it.
+ */
+.page-title,
+.page-opening :where(h1) {
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+@media (max-width: 919px) {
+  .page-title,
+  .page-opening :where(h1) {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.006em;
+  }
+}
+
+/*
+ * Where a page opens by writing its own markup: the line crosses the frame and stands
+ * off what follows it, then, on the margin grid under it, a short label hangs in the
+ * margin beside the one line of prose that says what the page is. The Collection index
+ * opens with its count and description this way, and the Missing route with its code
+ * and message — a visitor who lands on either has arrived at a page of the same site.
+ *
+ * Only where the three sit; the line's own type is `.page-title` above. The line sits
+ * outside the grid, as About's and Uses' titles do, so it stands off the grid by the
+ * design system's `space-40`, the page title to the body under it, and by `space-32`
+ * once the margin folds, with no row gap added to either. Folded, the label becomes a
+ * band between the line and the prose, and the grid states the gap it wants between
+ * those two.
+ */
+.page-opening-title {
+  margin: 0 0 var(--space-40);
+  text-wrap: balance;
+}
+
+.page-opening-label {
+  grid-column: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-subtle);
+  /* A label is a count or an error code, so it is set in numerals that line up. */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.page-opening-lede {
+  grid-column: 2;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 919px) {
+  .page-opening-title {
+    margin-bottom: var(--space-32);
+  }
+
+  .page-opening-label,
+  .page-opening-lede {
+    grid-column: 1;
+  }
+}
+
+/*
+ * A line standing on its own in the reading column, outside every section: an empty
+ * collection's one sentence, the Uses credit. It starts where the text column does,
+ * so it folds with the margin and states no breakpoint.
+ *
+ * Only the indent and the type; the block margins are the browser's reset, so a caller
+ * that wants space above one still says so itself.
+ */
+.column-note {
+  margin-left: var(--column-indent);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/*
+ * A page that opens with its title and then stacks sections: Home, the Collection
+ * indexes, About and Uses. Space alone separates one section from the next, and the
+ * first starts `--page-top` below the header.
+ *
+ * The Published detail is deliberately not one of these. Its children space themselves,
+ * so it sets no gap, and it opens with its "Back to ..." link rather than with the
+ * title; it starts at the same `--page-top` all the same.
+ */
+.page-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-104);
+  padding-top: var(--page-top);
+}
+
+@media (max-width: 919px) {
+  .page-sections {
+    gap: var(--space-72);
+  }
+}
+
+/*
+ * One focus ring for every link and button, and every `summary`, which is a button
+ * the browser draws: 2px of the Accent, 3px out. Zero specificity, so a component that
+ * states its own ring keeps it.
+ */
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  /* Only 400 and 500 are declared, so a request for more renders the 500, never a faked bold. */
+  font-synthesis-weight: none;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  translate: 0 -160%;
+  border-radius: var(--ui-radius);
+  background: var(--ui-text);
+  color: var(--ui-bg);
+  font-weight: 500;
+}
+
+.skip-link:focus-visible {
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

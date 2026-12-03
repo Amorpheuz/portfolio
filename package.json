@@ -1,0 +1,63 @@
+{
+  "name": "portfolio-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm run generate",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
+    "check:artifact": "vitest run --config vitest.generated.config.ts",
+    "check:generated": "pnpm run check:artifact && playwright test",
+    "ci": "pnpm run check && pnpm run generate && pnpm run check:generated",
+    "ci:hosted": "pnpm run generate && pnpm run check:artifact",
+    "deploy": "node scripts/guard-production-deployment.ts && wrangler deploy",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "wrangler dev",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck",
+    "upload:preview": "wrangler versions upload"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/noto-serif": "^5.3.0",
+    "@iconify-json/lucide": "^1.2.144",
+    "@nuxt/content": "^3.16.2",
+    "@nuxt/ui": "^4.11.3",
+    "better-sqlite3": "^13.0.3",
+    "image-meta": "^0.3.0",
+    "nuxt": "^4.6.1",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/kit": "^4.6.1",
+    "@playwright/test": "^1.64.1",
+    "@takumi-rs/core": "2.22.1",
+    "@types/node": "^26.6.5",
+    "eslint": "^10.12.0",
+    "nuxt-og-image": "6.10.4",
+    "rolldown": "~1.2.19",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.4.299",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.4",
+    "vue-tsc": "^3.3.13",
+    "wrangler": "4.169.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

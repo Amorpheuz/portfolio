@@ -1,0 +1,38 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+.wrangler
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+playwright-report
+test-results
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Local secrets for wrangler dev
+.dev.vars*
+
+# Local-only working files: planning tickets, agent skills (restored from
+# skills-lock.json) and editor or agent state
+.scratch/
+.agents/
+.claude/
+.mcp.json
+.vscode/
