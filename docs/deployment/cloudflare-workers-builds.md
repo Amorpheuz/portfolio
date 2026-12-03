@@ -90,8 +90,8 @@ runs on every other branch — and each trigger carries its own build-time
 states it directly: "Environment variables are set per trigger, meaning you can have
 different values for production and preview builds."
 
-The dashboard does not expose that split, which [20](../../.scratch/portfolio-foundation/issues/20-publish-prelaunch-cloudflare-previews.md)
-settled against the real Worker. **Settings** > **Build** presents one **Build variables and
+The dashboard does not expose that split, which the prelaunch preview work settled against
+the real Worker. **Settings** > **Build** presents one **Build variables and
 secrets** section and one **Build command**, and both write the **production trigger only** —
 the preview trigger keeps whatever it already had. Only the deploy command is split into
 production and non-production forms in the interface.
@@ -140,6 +140,13 @@ at the top, as `build_command` and `deploy_command`.
 The `PATCH` is partial: `branch_includes`, `branch_excludes`, `deploy_command`, the build
 token and the root directory all survive a body that names only `build_command`. Read the
 trigger back with `GET /builds/triggers` and confirm rather than assuming it.
+
+Changing the connected repository does not preserve the preview trigger either. When the
+Worker moved to the public repository on 2026-12-03, the guard had been written and read
+back first, yet after the reconnection the preview trigger's commands no longer matched
+the table and its `PORTFOLIO_DISCOVERY` read `production`. After any change to the Git
+connection, read both triggers and both triggers' variables back and set the preview
+trigger again through the API.
 
 ### Renovate branches build nothing
 
