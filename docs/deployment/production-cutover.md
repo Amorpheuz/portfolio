@@ -1,9 +1,8 @@
 # Production Cutover
 
 The procedure that moves `amorpheuz.dev` from the Legacy deployment to the
-`amorpheuz-portfolio` Worker, and the way back if it goes wrong. It is issue
-[22](../../.scratch/portfolio-foundation/issues/22-perform-production-cutover.md) written as
-steps, against the account as it was read through the Cloudflare API on 2026-10-20.
+`amorpheuz-portfolio` Worker, and the way back if it goes wrong. It is the cutover plan
+written as steps, against the account as it was read through the Cloudflare API on 2026-10-20.
 
 The Worker was renamed `portfolio` on 2026-11-06. This record keeps the old name; in the
 rollback steps, read `amorpheuz-portfolio` as `portfolio`.
@@ -226,9 +225,9 @@ remove it in a later change, not this one.
 
 Record the cutover time, the live version, the smoke and digest results from 2.3 and 3.2,
 and the earliest removal date in the Acceptance report and issue 22. Then close issue 22.
-That unblocks [44](../../.scratch/portfolio-foundation/issues/44-make-the-repository-public-and-protect-main.md),
-which should follow soon: until `main` is protected, only the local pre-push hook stands
-between a push and the live site.
+That unblocked protecting `main`, which followed on 2026-12-03 when the repository went
+public: a ruleset now requires a pull request, the `ci` check and the
+`Workers Builds: portfolio` check for every change to `main`, with no bypass.
 
 ## 4. Rollback
 
