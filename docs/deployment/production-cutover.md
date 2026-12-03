@@ -226,8 +226,8 @@ remove it in a later change, not this one.
 Record the cutover time, the live version, the smoke and digest results from 2.3 and 3.2,
 and the earliest removal date in the Acceptance report and issue 22. Then close issue 22.
 That unblocked protecting `main`, which followed on 2026-12-03 when the repository went
-public: a ruleset now requires a pull request and the `ci` check for every change to `main`,
-with no bypass.
+public: a ruleset now requires a pull request, the `ci` check and the
+`Workers Builds: portfolio` check for every change to `main`, with no bypass.
 
 ## 4. Rollback
 
