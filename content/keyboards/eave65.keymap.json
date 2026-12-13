@@ -68,7 +68,7 @@
         {"tap": ".", "code": "KC_DOT"},
         {"tap": "/", "code": "KC_SLSH"},
         {"tap": "Shift", "code": "KC_RSFT", "role": "mod"},
-        {"tap": "↑", "name": "Up", "code": "KC_UP", "role": "mod"},
+        {"tap": "Up", "code": "KC_UP", "role": "mod"},
         {"tap": "PgDn", "code": "KC_PGDN", "role": "mod"},
         {"tap": "Control", "code": "KC_LCTL", "role": "mod"},
         {"tap": "Super", "code": "KC_LGUI", "role": "mod"},
@@ -76,9 +76,9 @@
         {"tap": "Space", "code": "KC_SPC", "role": "word"},
         {"tap": "Alt", "code": "KC_RALT", "role": "mod"},
         {"hold": {"layer": "fn"}, "code": "MO(1)", "role": "mod"},
-        {"tap": "←", "name": "Left", "code": "KC_LEFT", "role": "mod"},
-        {"tap": "↓", "name": "Down", "code": "KC_DOWN", "role": "mod"},
-        {"tap": "→", "name": "Right", "code": "KC_RGHT", "role": "mod"}
+        {"tap": "Left", "code": "KC_LEFT", "role": "mod"},
+        {"tap": "Down", "code": "KC_DOWN", "role": "mod"},
+        {"tap": "Right", "code": "KC_RGHT", "role": "mod"}
       ]
     },
     {

@@ -1,6 +1,7 @@
 /**
- * The Uses page's tool lists as the design system's DefinitionList: the tool's name in
- * a 176px column and the one line the author wrote about it beside.
+ * The tool lists of the Uses page, and the key lists of the Keyboard pages under it, as
+ * the design system's DefinitionList: the name in a 176px column and the one line the
+ * author wrote about it beside.
  *
  * The authored Markdown already says both — a bullet names the tool, a hyphen, then the
  * sentence — so the pairing is a rendering rule over the parsed body rather than a

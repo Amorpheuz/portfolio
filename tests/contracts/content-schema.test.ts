@@ -1,5 +1,9 @@
+import { readFile, readdir } from 'node:fs/promises'
+import { check, validate } from 'chavi-viz'
+import type { KeymapInput, Layout } from 'chavi-viz'
 import { describe, expect, it } from 'vitest'
-import { generalPageSchema, portfolioDataSchema, postSchema, projectSchema } from '../../lib/content.schema'
+import { parse } from 'yaml'
+import { generalPageSchema, keyboardSchema, portfolioDataSchema, postSchema, projectSchema } from '../../lib/content.schema'
 
 describe('General page authoring contract', () => {
   it('requires factual metadata and rejects unknown frontmatter', () => {
@@ -17,6 +21,44 @@ describe('General page authoring contract', () => {
     expect(() => generalPageSchema.parse({
       title: 'About Yash Dave'
     })).toThrow()
+  })
+})
+
+describe('Keyboard page authoring contract', () => {
+  const keyboard = {
+    title: 'A keyboard',
+    description: 'What it is.',
+    specs: [{ label: 'Layout', value: '65%', note: '68 keys' }],
+    layerNotes: ['Letters', 'Media']
+  }
+
+  it('requires its specs and a note for each of its two Layers', () => {
+    expect(() => keyboardSchema.parse(keyboard)).not.toThrow()
+    expect(() => keyboardSchema.parse({ ...keyboard, invented: true })).toThrow()
+    expect(() => keyboardSchema.parse({ ...keyboard, specs: [] })).toThrow()
+    expect(() => keyboardSchema.parse({ ...keyboard, specs: [{ ...keyboard.specs[0], href: 'http://example.com' }] })).toThrow()
+    expect(() => keyboardSchema.parse({ ...keyboard, layerNotes: ['Letters'] })).toThrow()
+  })
+
+  it('has a layout and a matching keymap beside every keyboard, with a note for each Layer', async () => {
+    const directory = new URL('../../content/keyboards/', import.meta.url)
+    const names = (await readdir(directory)).filter(file => file.endsWith('.md')).map(file => file.slice(0, -3))
+    expect(names).not.toHaveLength(0)
+
+    for (const name of names) {
+      const read = (extension: string) => readFile(new URL(`${name}.${extension}`, directory), 'utf8')
+      const { layerNotes } = keyboardSchema.parse(parse((await read('md')).split('---')[1]!))
+      const layout = validate(JSON.parse(await read('layout.json')))
+      const keymap = validate(JSON.parse(await read('keymap.json')))
+
+      if (!layout.ok || !keymap.ok) {
+        throw new Error(`${name}: ${JSON.stringify([layout, keymap])}`)
+      }
+
+      const joined = check(layout.value as Layout, keymap.value as KeymapInput)
+      expect(joined, name).toMatchObject({ ok: true })
+      expect((keymap.value as KeymapInput).layers, name).toHaveLength(layerNotes.length)
+    }
   })
 })
 

@@ -1639,4 +1639,35 @@ test.describe('keyboard page', () => {
     await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
     await expect(fn).toBeChecked()
   })
+
+  test('keeps its place on a phone when Fn on the board switches Layers', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/uses/eave65')
+
+    const keymap = page.getByRole('region', { name: 'Keymap', exact: true })
+    const tabs = keymap.locator('.chavi-tab')
+    const tabsAt = async () => await Promise.all([0, 1].map(async index => (await tabs.nth(index).boundingBox())!.x))
+    const before = await tabsAt()
+
+    await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
+    await expect(keymap.getByRole('radio', { name: 'Fn' })).toBeChecked()
+
+    // Fn as its own Layer draws it: the key that was just pressed.
+    await expect(keymap.locator('.chavi-key:has(.chavi-hold)').filter({ visible: true })).toBeInViewport({ ratio: 1 })
+    // The tabs stand outside the board, so they do not scroll away with it.
+    expect(await tabsAt()).toEqual(before)
+  })
+
+  test('still tells faded keys apart when the system picks the colours', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    await page.goto('/uses/eave65')
+
+    const keymap = page.getByRole('region', { name: 'Keymap', exact: true })
+    await keymap.locator('.chavi-tab', { hasText: 'Fn' }).click()
+
+    const colourOf = async (label: string) => await keymap.locator('.chavi-key')
+      .filter({ visible: true, hasText: label }).first().evaluate(key => getComputedStyle(key).color)
+
+    expect(await colourOf('Caps')).not.toBe(await colourOf('Linux'))
+  })
 })

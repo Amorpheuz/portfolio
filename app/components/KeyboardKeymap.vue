@@ -37,7 +37,10 @@ const titleId = useId()
     </div>
     <!-- chavi-viz escapes every Label, and both documents are committed here. -->
     <!-- eslint-disable-next-line vue/no-v-html -->
-    <div v-html="board" />
+    <div
+      class="keymap-board"
+      v-html="board"
+    />
     <p class="keymap-hint">
       Pressing Fn on the board shows its layer too. Faded keys there do what they do on Base.
     </p>
@@ -49,10 +52,9 @@ const titleId = useId()
 <!-- Not scoped: what it styles is chavi-viz's markup. Everything sits under `.keymap`. -->
 <style>
 /*
- * The heading and the two keycaps share the first row: the heading is laid over the
- * left of chavi-viz's tab row, whose tabs sit at the right. A key unit is the frame's
- * 872px over the board's 16 units, and it never shrinks, because the longest Labels
- * only just fit it; a narrower page scrolls the board sideways instead.
+ * The heading and the two tabs share the first row, the tabs at its right. A key unit is
+ * the frame's 872px over the board's 16 units, and it never shrinks, because the longest
+ * Labels only just fit it; a narrower page scrolls the board sideways instead.
  */
 .keymap {
   --chavi-unit: 54.5px;
@@ -67,7 +69,7 @@ const titleId = useId()
   align-self: start;
 }
 
-.keymap-heading + div {
+.keymap-board {
   grid-area: 1 / 1;
 }
 
@@ -105,34 +107,51 @@ const titleId = useId()
   display: none;
 }
 
+/*
+ * chavi-viz scrolls each Layer on its own, so switching from the Fn key on a phone would
+ * open the other Layer back at its left edge. Here both Layers scroll in the one box
+ * around them, which keeps its place, and the tabs are laid out from outside that box so
+ * they stay put while the board moves. The space they stand in is the board's padding.
+ */
+.keymap .chavi {
+  position: relative;
+  padding-top: 76px;
+}
+
 .keymap .chavi-layers {
-  grid-template-columns: 1fr repeat(var(--chavi-layers), auto auto);
-  row-gap: 20px;
+  position: static;
+  display: block;
+  overflow-x: auto;
 }
 
-/* Never seen, but the design has no round corner, and a browser's own radio keeps one. */
+.keymap .chavi-layer {
+  overflow: visible;
+}
+
+/* A radio is never seen, but it stays over its own tab, where VoiceOver clicks for it. */
 .keymap .chavi-switch {
+  position: absolute;
+  top: 0;
+  right: 0;
   appearance: none;
-  border-radius: 0;
+  margin: 0;
 }
 
-/* Holds the first column open, so the tabs fill the row from the right. */
-.keymap .chavi-layers::before {
-  content: "";
-  grid-area: 1 / 1;
+.keymap .chavi-switch:first-child,
+.keymap .chavi-switch:first-child + .chavi-tab {
+  right: 99px;
 }
 
 /*
- * A keycap seen from above, after a beige keyboard of the 1980s: a face, and four sides
+ * A keycap seen from above, after the keyboards of the 1980s: a face, and four sides
  * that fall away from it, each its own tone because the light comes from the top left.
  * `::before` is the sides, as four borders that meet on the diagonal the way a cap's
  * corners do, and `::after` is the face over them. The borders are twice as wide as the
  * sides look, so the diagonals carry on behind the face's rounded corners. No gradient
  * and no shadow, because the design has neither.
  *
- * The plastics are the one thing on the site painted outside the Palette, whose greys
- * mix to a cold side rather than a beige one. Every one is Warm, and the Labels on them
- * are the Palette's Inks.
+ * The plastics are painted outside the Palette, whose neutrals carry less yellow than old
+ * plastic does. Every one is Warm, and the Labels on them are in the Palette's colours.
  */
 .keymap .chavi-key {
   --cap-face: #e8e3d5;
@@ -198,7 +217,6 @@ const titleId = useId()
 .keymap .chavi-tab,
 .keymap .chavi-key {
   display: flex;
-  box-sizing: border-box;
   border-radius: 2px;
   color: var(--ink);
   white-space: nowrap;
@@ -209,7 +227,6 @@ const titleId = useId()
   content: "";
   position: absolute;
   z-index: -2;
-  box-sizing: border-box;
   inset: 0;
   border: solid;
   border-width: 6px 8px 20px;
@@ -241,7 +258,7 @@ const titleId = useId()
   line-height: 1.15;
 }
 
-/* On the first Layer every word has a Role and no letter does; later Layers are all words. */
+/* On the first Layer every word has a Role and no letter does; every key Fn changes is set as a word. */
 .keymap .chavi-key[data-role],
 .keymap .chavi-layer ~ .chavi-layer .chavi-key:not([data-binding]) {
   align-items: center;
@@ -260,12 +277,13 @@ const titleId = useId()
 }
 
 .keymap .chavi-tab {
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
   isolation: isolate;
   align-items: center;
   width: 96px;
   height: 56px;
-  margin-left: 3px;
   padding: 3px 0 10px 12px;
   font-size: 18px;
   font-weight: 500;
@@ -274,7 +292,7 @@ const titleId = useId()
 
 /*
  * A cap that is down: the chosen tab, and Fn on its own Layer. It sits 4px lower, so less
- * of its near side shows, and it is cut from ink where the others are beige, which is
+ * of its near side shows, and it is cut from ink where the others are pale, which is
  * ivory in dark mode, so the one that is down is found at a glance.
  */
 .keymap .chavi-switch:checked + .chavi-tab,
@@ -312,9 +330,19 @@ const titleId = useId()
 }
 
 .keymap .chavi-switch:focus-visible + .chavi-tab,
-.keymap .chavi-layer:focus-visible {
+.keymap .chavi-layers:has(> .chavi-layer:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* The ring is drawn around the box that scrolls, since inside it the box would cut it off. */
+.keymap .chavi-layer:focus-visible {
+  outline: none;
+}
+
+/* The focused tab's ring goes over its neighbour. */
+.keymap .chavi-switch:focus-visible + .chavi-tab {
+  z-index: 1;
 }
 
 /* Where the system picks the colours, a cap is one thin outline. */
@@ -334,26 +362,41 @@ const titleId = useId()
     padding-top: 5px;
   }
 
+  /* The system's own colour for what is there but not in play, so a faded key still looks faded. */
+  .keymap .chavi-key[data-binding="transparent"]:not(:has(.chavi-hold)) {
+    color: GrayText;
+  }
+
+  .keymap .chavi-key[data-binding="transparent"]:not(:has(.chavi-hold))::before {
+    border-color: GrayText;
+  }
+
+  /* A cap that is down has a heavier outline, which leaves the ring to mean focus alone. */
+  .keymap .chavi-switch:checked + .chavi-tab::before,
   .keymap .chavi-key[data-binding="transparent"]:has(.chavi-hold)::before {
-    border: 3px solid;
-  }
-
-  .keymap .chavi-switch:checked + .chavi-tab::before {
-    border-width: 1px;
-  }
-
-  .keymap .chavi-switch:checked + .chavi-tab {
-    outline: 2px solid;
+    border-width: 3px;
   }
 }
 
-/* On a phone the keycaps drop under the heading, and the board runs to the screen's edge. */
+/* Paper cannot scroll, so the board is scaled to fit it, and its caps keep their colours. */
+@media print {
+  .keymap .chavi-layers {
+    zoom: 0.7;
+  }
+
+  .keymap .chavi-tab,
+  .keymap .chavi-key {
+    print-color-adjust: exact;
+  }
+}
+
+/* On a phone the tabs drop under the heading, and the board runs to the screen's edge. */
 @media (max-width: 599px) {
   .keymap {
     row-gap: 12px;
   }
 
-  .keymap-heading + div {
+  .keymap-board {
     grid-area: auto;
   }
 
@@ -361,19 +404,19 @@ const titleId = useId()
     margin-top: 2px;
   }
 
-  .keymap .chavi-layers {
-    grid-template-columns: repeat(var(--chavi-layers), auto auto) 1fr;
+  .keymap .chavi-switch,
+  .keymap .chavi-tab {
+    right: auto;
+    left: 99px;
   }
 
-  .keymap .chavi-layers::before {
-    content: none;
-  }
-
+  .keymap .chavi-switch:first-child,
   .keymap .chavi-switch:first-child + .chavi-tab {
-    margin-left: 0;
+    right: auto;
+    left: 0;
   }
 
-  .keymap .chavi-layer {
+  .keymap .chavi-layers {
     margin-right: -20px;
   }
 }

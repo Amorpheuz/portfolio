@@ -57,7 +57,7 @@ The shared reading frame for one validated post or project document. It owns the
 _Avoid_: Content page, detail component
 
 **Keyboard page**:
-One keyboard the Uses page lists, at `/uses/<name>`: what it is made of, its keymap drawn as keycaps by chavi-viz, and the owner's notes on it. The keymap is read from the board itself and committed as chavi-viz's two documents beside the page's Markdown. Two keycaps switch its Layers in CSS alone, so the page needs nothing from the Page script. Its keycaps are the one thing on the site painted outside the Palette, in beiges of their own that are Warm like the rest.
+One keyboard the Uses page lists, at `/uses/<name>`: what it is made of, its keymap drawn as keycaps by chavi-viz, and the owner's notes on it. The keymap is read from the board itself and committed as chavi-viz's two documents beside the page's Markdown. Two keycaps switch its Layers in CSS alone, so the page needs nothing from the Page script. Its keycaps are painted outside the Palette, as the Stock code theme is, in colours of their own that are all Warm. Layer, Label and Role are chavi-viz's terms and mean here what they mean there.
 _Avoid_: Keyboard detail, keymap page
 
 **Figure**:

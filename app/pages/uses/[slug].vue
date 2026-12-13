@@ -7,7 +7,15 @@ const path = `/uses/${slug}`
 
 // Each board's two chavi-viz documents, committed beside the Markdown that describes it.
 const boards = import.meta.glob('../../../content/keyboards/*.json', { eager: true, import: 'default' })
-const boardDocument = (kind: 'layout' | 'keymap') => boards[`../../../content/keyboards/${slug}.${kind}.json`]
+function boardDocument(kind: 'layout' | 'keymap') {
+  const document = boards[`../../../content/keyboards/${slug}.${kind}.json`]
+
+  if (!document) {
+    throw new Error(`content/keyboards/${slug}.md needs ${slug}.${kind}.json beside it`)
+  }
+
+  return document
+}
 
 const { data: keyboard } = await useAsyncData(`keyboard-${slug}`, () => queryCollection('keyboards').path(path).first())
 const { data: records } = await usePortfolioData()
@@ -94,6 +102,7 @@ usePageSeo(getPortfolioRecord(records.value, 'site'), {
   align-self: flex-start;
 }
 
+/* Closer than `space-40`, because what follows is the lede that finishes the title, not the body. */
 .keyboard-title {
   margin: var(--space-16) 0 var(--space-20);
   text-wrap: balance;

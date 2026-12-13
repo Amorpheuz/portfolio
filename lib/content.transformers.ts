@@ -18,9 +18,9 @@ import { canonicalOrigin } from '../contracts/routes.contract'
  * committed file, which only a build can do. Keeping the whole rule at build time also
  * means the prerendered page and the hydrated one render one tree rather than two.
  *
- * The Uses page's definition lists are built here for the second of those reasons
- * alone: the rule needs nothing a browser lacks, but running it once at build time is
- * what keeps the prerendered page and the hydrated one the same tree.
+ * The definition lists of Uses and its Keyboard pages are built here for the second of
+ * those reasons alone: the rule needs nothing a browser lacks, but running it once at
+ * build time is what keeps the prerendered page and the hydrated one the same tree.
  *
  * Links that open a new tab are marked here too, and last, over whatever the other two
  * produced. It is here rather than in a rehype plugin because the parser builds the
