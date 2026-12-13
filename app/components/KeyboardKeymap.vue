@@ -52,9 +52,10 @@ const titleId = useId()
 <!-- Not scoped: what it styles is chavi-viz's markup. Everything sits under `.keymap`. -->
 <style>
 /*
- * The heading and the two tabs share the first row, the tabs at its right. A key unit is
- * the frame's 872px over the board's 16 units, and it never shrinks, because the longest
- * Labels only just fit it; a narrower page scrolls the board sideways instead.
+ * The heading and the two tabs share the first row: the heading is laid over the left of
+ * chavi-viz's tab row, whose tabs sit at the right. A key unit is the frame's 872px over
+ * the board's 16 units, and it never shrinks, because the longest Labels only just fit
+ * it; a narrower page scrolls the board sideways instead.
  */
 .keymap {
   --chavi-unit: 54.5px;
@@ -107,39 +108,20 @@ const titleId = useId()
   display: none;
 }
 
-/*
- * chavi-viz scrolls each Layer on its own, so switching from the Fn key on a phone would
- * open the other Layer back at its left edge. Here both Layers scroll in the one box
- * around them, which keeps its place, and the tabs are laid out from outside that box so
- * they stay put while the board moves. The space they stand in is the board's padding.
- */
-.keymap .chavi {
-  position: relative;
-  padding-top: 76px;
-}
-
 .keymap .chavi-layers {
-  position: static;
-  display: block;
-  overflow-x: auto;
+  grid-template-columns: 1fr repeat(var(--chavi-layers), auto auto);
+  row-gap: 20px;
 }
 
-.keymap .chavi-layer {
-  overflow: visible;
-}
-
-/* A radio is never seen, but it stays over its own tab, where VoiceOver clicks for it. */
+/* Never seen, but a browser's own radio is round, and the design has no such corner. */
 .keymap .chavi-switch {
-  position: absolute;
-  top: 0;
-  right: 0;
   appearance: none;
-  margin: 0;
 }
 
-.keymap .chavi-switch:first-child,
-.keymap .chavi-switch:first-child + .chavi-tab {
-  right: 99px;
+/* Holds the first column open, so the tabs fill the row from the right. */
+.keymap .chavi-layers::before {
+  content: "";
+  grid-area: 1 / 1;
 }
 
 /*
@@ -277,13 +259,12 @@ const titleId = useId()
 }
 
 .keymap .chavi-tab {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
   isolation: isolate;
   align-items: center;
   width: 96px;
   height: 56px;
+  margin-left: 3px;
   padding: 3px 0 10px 12px;
   font-size: 18px;
   font-weight: 500;
@@ -330,14 +311,9 @@ const titleId = useId()
 }
 
 .keymap .chavi-switch:focus-visible + .chavi-tab,
-.keymap .chavi-layers:has(> .chavi-layer:focus-visible) {
+.keymap .chavi-layer:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-/* The ring is drawn around the box that scrolls, since inside it the box would cut it off. */
-.keymap .chavi-layer:focus-visible {
-  outline: none;
 }
 
 /* The focused tab's ring goes over its neighbour. */
@@ -380,7 +356,7 @@ const titleId = useId()
 
 /* Paper cannot scroll, so the board is scaled to fit it, and its caps keep their colours. */
 @media print {
-  .keymap .chavi-layers {
+  .keymap .chavi-layer {
     zoom: 0.7;
   }
 
@@ -404,19 +380,19 @@ const titleId = useId()
     margin-top: 2px;
   }
 
-  .keymap .chavi-switch,
-  .keymap .chavi-tab {
-    right: auto;
-    left: 99px;
-  }
-
-  .keymap .chavi-switch:first-child,
-  .keymap .chavi-switch:first-child + .chavi-tab {
-    right: auto;
-    left: 0;
-  }
-
   .keymap .chavi-layers {
+    grid-template-columns: repeat(var(--chavi-layers), auto auto) 1fr;
+  }
+
+  .keymap .chavi-layers::before {
+    content: none;
+  }
+
+  .keymap .chavi-switch:first-child + .chavi-tab {
+    margin-left: 0;
+  }
+
+  .keymap .chavi-layer {
     margin-right: -20px;
   }
 }
