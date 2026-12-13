@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { defineTransformer } from '@nuxt/content'
 import { imageMeta } from 'image-meta'
+import { committedDarkCounterpart } from './content.corpus'
 import { figureNode, isFigure, pairBodyFigures } from './content.figures'
 import type { BodyNode, IntrinsicSize } from './content.figures'
 import type { DeliveredImages } from '../contracts/image-delivery.contract'
@@ -86,6 +87,28 @@ async function intrinsicSize(src: string, measured: Map<string, IntrinsicSize>) 
   return size
 }
 
+/**
+ * The picture a figure shows in dark mode, where one is committed. The two trade places
+ * on a press, so they have to be one size or the text below would move.
+ */
+async function darkPictureOf(src: string, measured: Map<string, IntrinsicSize>) {
+  const dark = src.startsWith('/') ? await committedDarkCounterpart(src) : undefined
+
+  if (dark === undefined) {
+    return undefined
+  }
+
+  const [light, counterpart] = [await intrinsicSize(src, measured), await intrinsicSize(dark, measured)]
+
+  if (light?.width !== counterpart?.width || light?.height !== counterpart?.height) {
+    throw new Error(`${dark} is not the size of ${src}, so switching Colour mode would move the page.`)
+  }
+
+  const variants = await offeredFor(dark)
+
+  return { src: dark, ...variants === undefined ? {} : { variants } }
+}
+
 /** A body's images as figures, each stating its size and what the build offers for it. */
 async function withFigures(nodes: BodyNode[]): Promise<BodyNode[]> {
   const measured = new Map<string, IntrinsicSize>()
@@ -98,11 +121,13 @@ async function withFigures(nodes: BodyNode[]): Promise<BodyNode[]> {
     }
 
     const variants = await offeredFor(node[1].src)
+    const dark = await darkPictureOf(node[1].src, measured)
 
     value.push(figureNode({
       ...node[1],
       ...await intrinsicSize(node[1].src, measured),
-      ...variants === undefined ? {} : { variants }
+      ...variants === undefined ? {} : { variants },
+      ...dark === undefined ? {} : { dark }
     }))
   }
 

@@ -149,7 +149,7 @@ describe('Migration manifest', () => {
   it('records byte-identical local portrait, general, and project assets', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 
-    expect(manifest.localAssets).toHaveLength(14)
+    expect(manifest.localAssets).toHaveLength(15)
 
     for (const asset of manifest.localAssets) {
       const bytes = await readFile(new URL(asset.target, repositoryRoot))

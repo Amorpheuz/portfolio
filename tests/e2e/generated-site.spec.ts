@@ -908,7 +908,7 @@ test('all authored project media loads with meaningful alternative text', async 
 
   for (const [path, screenshotCount] of routesWithLocalScreenshots) {
     await page.goto(path)
-    const screenshots = page.locator('.published-body img')
+    const screenshots = page.locator('.published-body img').filter({ visible: true })
     await expect(screenshots).toHaveCount(screenshotCount)
 
     for (const screenshot of await screenshots.all()) {
@@ -1544,6 +1544,43 @@ test.describe('project figures', () => {
       await expect(drawn, element).toHaveCSS('opacity', '1')
       await expect(drawn, element).toHaveCSS('mix-blend-mode', 'normal')
     }
+  })
+
+  /**
+   * A picture with a dark counterpart follows the page's Colour mode, so it follows the
+   * toggle against the system's preference, and only the one on show is downloaded.
+   */
+  test('shows a picture’s dark counterpart in dark mode, fetching each only once it shows', async ({ page }) => {
+    const fetched: string[] = []
+    page.on('request', request => fetched.push(new URL(request.url()).pathname))
+
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/projects/chavi-viz')
+
+    const pictures = page.locator('.published-figure img')
+    const light = pictures.nth(0)
+    const dark = pictures.nth(1)
+    const loaded = (image: typeof light) => image.evaluate((element: HTMLImageElement) => element.naturalWidth > 0)
+    const fetchedDark = () => fetched.some(path => path.includes('/board-dark'))
+
+    await expect(pictures).toHaveCount(2)
+    await light.scrollIntoViewIfNeeded()
+    await expect.poll(() => loaded(light)).toBe(true)
+    await expect(dark).toBeHidden()
+    expect(fetchedDark()).toBe(false)
+
+    const before = (await light.boundingBox())!
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+
+    await expect(light).toBeHidden()
+    await expect(dark).toBeVisible()
+    await dark.scrollIntoViewIfNeeded()
+    await expect.poll(() => loaded(dark)).toBe(true)
+    expect(fetchedDark()).toBe(true)
+
+    // The two are one size, so nothing on the page moves.
+    const after = (await dark.boundingBox())!
+    expect([after.width, after.height]).toEqual([before.width, before.height])
   })
 
   // The demo recording carries no words of the author's, so it is a figure without one.

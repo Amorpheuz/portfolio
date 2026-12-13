@@ -110,6 +110,15 @@ export function deliveryWidths(sourceWidth: number): number[] {
   return [...new Set(wanted.map(width => Math.min(width, sourceWidth)))]
 }
 
+/**
+ * Where a picture's dark counterpart is committed, if it has one: beside it, under its
+ * own name with `-dark` before the extension. Committing that file is the whole of how
+ * an author offers one, so the Markdown names one picture whatever the Colour mode.
+ */
+export function darkCounterpartOf(source: string): string {
+  return source.replace(/(\.[^./]+)$/, '-dark$1')
+}
+
 /** One encoded candidate, as the encoder reports it before anything is published. */
 export interface EncodedVariant {
   width: number
