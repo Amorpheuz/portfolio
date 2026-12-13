@@ -55,7 +55,7 @@ also added after the cutover, so it is not part of the approved candidate.
 - [x] `/projects`
 - [x] `/posts`
 - [x] `/projects/admission-system`
-- [ ] `/projects/chavi-viz`
+- [x] `/projects/chavi-viz`
 - [x] `/projects/commiticons`
 - [x] `/projects/cot`
 - [x] `/projects/furmiliar`
