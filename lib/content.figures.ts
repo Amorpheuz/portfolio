@@ -56,12 +56,16 @@ export interface IntrinsicSize {
  * the fallback for a browser that takes none of them and the thing the offer is
  * measured against. `image-delivery.contract.ts` owns every decision behind the list,
  * and it is absent rather than empty where there was nothing worth offering.
+ *
+ * `dark` is the picture dark mode shows instead, where one is committed beside `src`.
+ * It has the same shape and the same words, so it states only what differs.
  */
 export type FigureProps = Partial<IntrinsicSize> & {
   src: string
   alt?: string
   caption?: FigureCaption
   variants?: readonly ImageVariant[]
+  dark?: { src: string, variants?: readonly ImageVariant[] }
 }
 
 export function isElement(node: BodyNode): node is BodyElement {

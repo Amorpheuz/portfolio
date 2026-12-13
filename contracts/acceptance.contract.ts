@@ -128,7 +128,7 @@ export const spotCheckBrowsers = ['Firefox', 'Safari'] as const
 
 /**
  * What the spot-check opens in each of those engines. Naming the surfaces is the same
- * argument as listing the 20 pages one at a time: a ticked `Firefox` on its own asserts
+ * argument as listing the 21 pages one at a time: a ticked `Firefox` on its own asserts
  * nothing about what was actually looked at.
  */
 export const spotCheckSurfaces = [
@@ -156,8 +156,8 @@ function code(value: string): string {
  * The manual reviews, each an exhaustive checklist rather than a paragraph.
  *
  * The page parity list is derived from the Canonical URL inventory instead of being
- * typed out, so a report cannot review seventeen pages and look complete, and a
- * nineteenth Canonical URL would fail the gate until it is reviewed too.
+ * typed out, so a report cannot leave a page out and look complete, and a new
+ * Canonical URL fails the gate until it is reviewed too.
  */
 export const reviewSections: readonly ReviewSection[] = [
   { heading: 'Page parity review', items: canonicalRoutes.map(code) },

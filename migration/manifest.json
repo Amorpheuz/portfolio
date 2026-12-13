@@ -35,6 +35,10 @@
         "canonicalRoute": "/projects/admission-system"
       },
       {
+        "target": "content/projects/chavi-viz.md",
+        "canonicalRoute": "/projects/chavi-viz"
+      },
+      {
         "source": "src/projects/commiticons.mdx",
         "target": "content/projects/commiticons.md",
         "canonicalRoute": "/projects/commiticons"
@@ -113,6 +117,7 @@
     "/projects",
     "/posts",
     "/projects/admission-system",
+    "/projects/chavi-viz",
     "/projects/commiticons",
     "/projects/cot",
     "/projects/furmiliar",
@@ -374,6 +379,16 @@
       "source": "static/images/project-images/donation-pwa.jpg",
       "target": "public/images/projects/intelligent-donor/donation-pwa.jpg",
       "sha256": "edac7a7c8c60945479d757988f1c854071b621e88bcf74e32fba0af669bf9466"
+    },
+    {
+      "target": "public/images/projects/chavi-viz/board.png",
+      "origin": "Drawn by chavi-viz for its own README (.github/assets/board-light.png in Amorpheuz/chavi-viz), then set on white with a margin, because the original is transparent and its ink would vanish on the dark page.",
+      "sha256": "f2bc0afbbd5a89bdc448258029bc2704aec2cd89f36eb4854885cc88567286e3"
+    },
+    {
+      "target": "public/images/projects/chavi-viz/board-dark.png",
+      "origin": "Drawn by chavi-viz in dark mode for its own README (.github/assets/board-dark.png in Amorpheuz/chavi-viz), then set on chavi-viz's dark ground with the same margin as board.png, which it stands in for in dark mode.",
+      "sha256": "9f323edda96131449ab53bf7f768765435a18e141ae46b62a3a6ba3a4b2a940b"
     }
   ],
   "repositoryAssets": [
@@ -521,6 +536,18 @@
       "href": "https://bloggingfordevs.com/",
       "sources": [
         "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://chavi.amorpheuz.dev/",
+      "sources": [
+        "content/projects/chavi-viz.md"
+      ]
+    },
+    {
+      "href": "https://chavi.amorpheuz.dev/playground/",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {
@@ -819,6 +846,12 @@
       "href": "https://github.com/Amorpheuz/Commiticons/issues/new",
       "sources": [
         "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/chavi-viz",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {
@@ -1365,6 +1398,12 @@
       "href": "https://www.nerdfonts.com/font-downloads",
       "sources": [
         "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.npmjs.com/package/chavi-viz",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {

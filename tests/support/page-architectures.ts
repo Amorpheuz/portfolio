@@ -4,7 +4,7 @@
  *
  * The usability gate asks its questions per architecture rather than per route: an
  * accessibility violation, a broken landmark, or an overflow at 360px belongs to the
- * composition that produced it, so checking all 20 Canonical URLs would re-ask one
+ * composition that produced it, so checking all 21 Canonical URLs would re-ask one
  * question six or seven times while telling nobody anything new. What makes two
  * surfaces distinct is which Modules compose the document, not which content it
  * carries.

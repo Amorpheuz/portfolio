@@ -1,6 +1,7 @@
-import { readFile, readdir, stat } from 'node:fs/promises'
+import { access, readFile, readdir, stat } from 'node:fs/promises'
 import { sep } from 'node:path'
 import { parse } from 'yaml'
+import { darkCounterpartOf } from '../contracts/image-delivery.contract.ts'
 
 /**
  * The authored corpus as a set of addressed references. Every link the published
@@ -387,8 +388,22 @@ export async function collectCorpusReferences(): Promise<CorpusReference[]> {
   return references
 }
 
+/** The dark counterpart committed beside a picture, or nothing where there is none. */
+export async function committedDarkCounterpart(source: string): Promise<string | undefined> {
+  const counterpart = darkCounterpartOf(source)
+
+  try {
+    await access(new URL(`public${counterpart}`, repositoryRoot))
+  } catch {
+    return undefined
+  }
+
+  return counterpart
+}
+
 /**
- * Every committed image a Published detail's body renders, once each and sorted.
+ * Every committed image a Published detail's body renders, once each and sorted, the
+ * dark counterparts its Figures show in dark mode included.
  *
  * This is the set the image delivery is built for, and it is read from the corpus
  * rather than from `public/`: the directory also holds the favicons a `<link>`
@@ -405,6 +420,11 @@ export async function collectRenderedImages(): Promise<string[]> {
     for (const destination of markdownMediaDestinations(text)) {
       if (isInternalDestination(destination)) {
         images.add(destination)
+
+        const dark = await committedDarkCounterpart(destination)
+        if (dark !== undefined) {
+          images.add(dark)
+        }
       }
     }
   }

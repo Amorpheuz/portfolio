@@ -43,11 +43,11 @@ describe('Generated discovery contract', () => {
 
   // A preview advertises nothing, so the file itself is absent rather than merely
   // unlinked from the robots policy.
-  it.runIf(mode === 'production')('emits exactly one 21-resource sitemap', async () => {
+  it.runIf(mode === 'production')('emits exactly one 22-resource sitemap', async () => {
     const sitemap = await readFile(new URL('sitemap.xml', generatedDirectory), 'utf8')
 
     expect(sitemap).toBe(renderSitemapFile())
-    expect([...sitemap.matchAll(/<loc>/g)]).toHaveLength(21)
+    expect([...sitemap.matchAll(/<loc>/g)]).toHaveLength(22)
     expect(sitemap).toContain(`<loc>${canonicalOrigin}/resume.pdf</loc>`)
     expect(sitemap).not.toContain('/resume.md')
   })

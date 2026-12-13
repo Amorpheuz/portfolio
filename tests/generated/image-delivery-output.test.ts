@@ -8,7 +8,7 @@ import {
   imageVariantDirectory
 } from '../../contracts/image-delivery.contract'
 import { gifAnimation, webpAnimation } from '../support/animation'
-import { figureFragments, publishedDetails } from '../support/figures'
+import { figureFragments, pictureFragments, publishedDetails } from '../support/figures'
 import { generatedDirectory, generatedFiles } from '../support/generated-tree'
 
 /**
@@ -53,17 +53,17 @@ describe('Generated image delivery', () => {
   let emitted: Set<string>
 
   beforeAll(async () => {
-    figures = (await publishedDetails()).flatMap(({ html }) => figureFragments(html).map(offeredIn))
+    figures = (await publishedDetails()).flatMap(({ html }) => figureFragments(html).flatMap(pictureFragments).map(offeredIn))
     emitted = new Set(await generatedFiles())
   })
 
   /**
-   * The whole corpus, offered. Nineteen screenshots and recordings across six projects
-   * and four posts, each one in the modern format with the committed file behind it —
+   * The whole corpus, offered. Twenty screenshots and recordings across six projects
+   * and four posts, and the dark counterpart of one of them, each one in the modern format with the committed file behind it —
    * so a browser that takes neither the format nor the element still shows the picture.
    */
   it('offers every published picture in the modern format, over its committed file', () => {
-    expect(figures).toHaveLength(19)
+    expect(figures).toHaveLength(21)
 
     for (const figure of figures) {
       // The fallback is unconditional: the committed file, at the path the author

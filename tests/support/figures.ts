@@ -33,6 +33,14 @@ export function figureFragments(html: string): string[] {
     .map(([, figure]) => figure!)
 }
 
+/**
+ * The markup of each picture inside one Figure: one, or two where the picture has a dark
+ * counterpart, light first.
+ */
+export function pictureFragments(figure: string): string[] {
+  return [...figure.matchAll(/<picture[^>]*>(.*?)<\/picture>/gs)].map(([, picture]) => picture!)
+}
+
 /** One document with its figures removed, for asking what is *not* inside one. */
 export function outsideFigures(html: string): string {
   return html.replaceAll(/<figure class="published-figure"[^>]*>.*?<\/figure>/gs, '')

@@ -33,7 +33,7 @@ The Published resume's PDF, drawn from its Markdown by `scripts/render-resume.ts
 _Avoid_: Resume template, generated resume
 
 **Indexable resource**:
-A production Canonical URL intentionally eligible for search results and listed in the sitemap: the 20 canonical HTML routes and `/resume.pdf`. Preview URLs, Legacy aliases, drafts, errors, and `/resume.md` are not Indexable resources.
+A production Canonical URL intentionally eligible for search results and listed in the sitemap: the 21 canonical HTML routes and `/resume.pdf`. Preview URLs, Legacy aliases, drafts, errors, and `/resume.md` are not Indexable resources.
 _Avoid_: Public route, crawlable URL
 
 **Social card**:
@@ -57,7 +57,7 @@ The shared reading frame for one validated post or project document. It owns the
 _Avoid_: Content page, detail component
 
 **Figure**:
-How every image in a Published detail's body is presented: the whole picture at the reading column's width, outlined by the rule hairline, with the author's own words beneath it. It is the presentation rather than the picture, so an image the author gave no words is a Figure too — one without a caption line, and without a number, because the numbering counts what a reader could name. The words are not authored as a caption: today's projects name a screenshot in a one-item list before it, and pairing the two is a rendering rule over the parsed body, which is why the Markdown never changed. A Figure offers its Responsive image variants over the committed file rather than replacing it, so what a visitor downloads follows the width they are reading at while the picture itself never depends on the delivery having worked.
+How every image in a Published detail's body is presented: the whole picture at the reading column's width, outlined by the rule hairline, with the author's own words beneath it. It is the presentation rather than the picture, so an image the author gave no words is a Figure too — one without a caption line, and without a number, because the numbering counts what a reader could name. The words are not authored as a caption: today's projects name a screenshot in a one-item list before it, and pairing the two is a rendering rule over the parsed body, which is why the Markdown never changed. A Figure offers its Responsive image variants over the committed file rather than replacing it, so what a visitor downloads follows the width they are reading at while the picture itself never depends on the delivery having worked. A picture committed with a dark counterpart beside it, the same name ending in `-dark`, shows that one in dark mode; every other picture keeps its own colours in both Colour modes.
 _Avoid_: Screenshot, illustration, captioned image
 
 **Contents rail**:
@@ -197,7 +197,7 @@ An off-site address the authored corpus links to, recorded in the Migration mani
 _Avoid_: Outbound link, third-party URL
 
 **Migration manifest**:
-The repository-owned, exact inventory of source documents, Canonical URLs, Legacy aliases, Published resume files, local assets, the Site mark, localized remote media, generated public assets, External destinations, provenance, and checksums that automated migration verification treats as the completeness boundary. A local asset is recorded as byte-identical to the file it came from, so a committed file this repository has since drawn for itself is recorded separately and names the one it replaced: the inventory's job is to say where every published byte came from, and a redrawn image whose checksum was simply updated would say it came from somewhere it did not. A document written in this repository after the migration is inside the boundary too, recorded with no source document, because it came from nowhere else.
+The repository-owned, exact inventory of source documents, Canonical URLs, Legacy aliases, Published resume files, local assets, the Site mark, localized remote media, generated public assets, External destinations, provenance, and checksums that automated migration verification treats as the completeness boundary. A local asset is recorded as byte-identical to the file it came from, so a committed file this repository has since drawn for itself is recorded separately and names the one it replaced: the inventory's job is to say where every published byte came from, and a redrawn image whose checksum was simply updated would say it came from somewhere it did not. A document written in this repository after the migration is inside the boundary too, recorded with no source document, because it came from nowhere else; an image added with it names its origin instead.
 _Avoid_: Content list, asset checklist
 
 **Generated-output digest**:

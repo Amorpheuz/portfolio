@@ -12,7 +12,7 @@ review unticked. Fill fields in place, leaving `unrecorded` where nothing is kno
 tick a box only when that review has actually been performed.
 
 `contracts/acceptance.contract.ts` owns the structure. Sections, fields, and the page, width,
-browser, and resume lists below are derived there rather than typed here, so a twenty-first
+browser, and resume lists below are derived there rather than typed here, so a new
 Canonical URL fails this report until it has been reviewed too.
 
 ## Candidate
@@ -44,9 +44,10 @@ which reports and never gates.
 
 Compare each Canonical URL against source revision `3d5c1731ece1a382cffd2051eec800462f6c31c6`
 for prose, headings, lists, code, links, images, metadata, and ordering. Tick a page when it
-has been compared, not when it has been opened. `/projects/cot` and `/projects/pin` were
-authored after that revision and have nothing to compare against, so review them on their
-own for the same things.
+has been compared, not when it has been opened. `/projects/chavi-viz`,
+`/projects/cot` and `/projects/pin` were authored after that revision and have nothing to
+compare against, so review them on their own for the same things. `/projects/chavi-viz` was
+also added after the cutover, so it is not part of the approved candidate.
 
 - [x] `/`
 - [x] `/about`
@@ -54,6 +55,7 @@ own for the same things.
 - [x] `/projects`
 - [x] `/posts`
 - [x] `/projects/admission-system`
+- [x] `/projects/chavi-viz`
 - [x] `/projects/commiticons`
 - [x] `/projects/cot`
 - [x] `/projects/furmiliar`

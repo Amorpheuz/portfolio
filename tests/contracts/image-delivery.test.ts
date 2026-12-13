@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
 import {
+  darkCounterpartOf,
   deliveryFormat,
   deliveryMediaType,
   deliverySizes,
@@ -128,6 +129,13 @@ describe('Variant addressing', () => {
 
     expect(path.split('/')).toHaveLength(3)
     expect(path.startsWith(`/${imageVariantDirectory}/`)).toBe(true)
+  })
+})
+
+describe('Dark counterparts', () => {
+  it('looks for one beside the picture, under its name with -dark', () => {
+    expect(darkCounterpartOf('/images/projects/chavi-viz/board.png')).toBe('/images/projects/chavi-viz/board-dark.png')
+    expect(darkCounterpartOf('/images/v1.2/board.png')).toBe('/images/v1.2/board-dark.png')
   })
 })
 

@@ -14,9 +14,21 @@ import { deliveryMediaType, deliverySizes, srcsetOf } from '~~/contracts/image-d
  * The image states its intrinsic size, so the browser holds its space before it arrives
  * and a project's screenshots no longer push the text down as they load. It is never
  * cropped: a screenshot is evidence of the shipped thing, so it keeps its whole height
- * and its own colours in both Colour modes.
+ * and its own colours in both Colour modes, unless it was given a dark counterpart.
+ *
+ * Such a picture is drawn twice and shown once. The stylesheet picks
+ * by the `dark` class rather than a `<source media>` asking the system, because the
+ * reader's own choice of Colour mode can differ from the system's. Both are lazy, which
+ * is what stops a browser fetching the one that is not displayed.
  */
 const props = defineProps<FigureProps>()
+
+const pictures = computed(() => props.dark
+  ? [
+      { src: props.src, variants: props.variants, mode: 'light' },
+      { ...props.dark, mode: 'dark' }
+    ]
+  : [{ src: props.src, variants: props.variants, mode: undefined }])
 </script>
 
 <template>
@@ -32,18 +44,23 @@ const props = defineProps<FigureProps>()
       variant heavier than the file it replaces is not published at all.
       `image-delivery.contract.ts` owns all of that; this renders what it decided.
     -->
-    <picture>
+    <picture
+      v-for="picture in pictures"
+      :key="picture.src"
+      :data-picture-mode="picture.mode"
+    >
       <source
-        v-if="props.variants?.length"
+        v-if="picture.variants?.length"
         :type="deliveryMediaType"
-        :srcset="srcsetOf(props.variants)"
+        :srcset="srcsetOf(picture.variants)"
         :sizes="deliverySizes"
       >
       <img
-        :src="props.src"
+        :src="picture.src"
         :alt="props.alt ?? ''"
         :width="props.width"
         :height="props.height"
+        :loading="picture.mode && 'lazy'"
       >
     </picture>
 
@@ -68,6 +85,15 @@ const props = defineProps<FigureProps>()
 /* A `<picture>` is an inline box by default, which would leave the outlined image
  * sitting on a text baseline with a descender's worth of page under it. */
 .published-figure picture {
+  display: block;
+}
+
+.published-figure [data-picture-mode="dark"],
+.dark .published-figure [data-picture-mode="light"] {
+  display: none;
+}
+
+.dark .published-figure [data-picture-mode="dark"] {
   display: block;
 }
 

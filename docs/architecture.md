@@ -30,7 +30,7 @@ External availability is audited but never gated. `node scripts/audit-external-d
 
 ## Discovery contract
 
-`contracts/discovery.contract.ts` owns what the deployment tells crawlers. Generation renders it into `.output/public/sitemap.xml` and `robots.txt` and writes the crawler directive into the generated not-found shell. Its inventory is derived rather than restated: the sitemap is exactly the 18 Canonical URLs from `migration/manifest.json` plus the one indexable Published resume, so a new route reaches the sitemap by reaching the manifest.
+`contracts/discovery.contract.ts` owns what the deployment tells crawlers. Generation renders it into `.output/public/sitemap.xml` and `robots.txt` and writes the crawler directive into the generated not-found shell. Its inventory is derived rather than restated: the sitemap is exactly the 21 Canonical URLs from `migration/manifest.json` plus the one indexable Published resume, so a new route reaches the sitemap by reaching the manifest.
 
 One build produces one Discovery mode. A production build permits crawling and advertises the absolute sitemap; every other build blocks crawlers, advertises nothing, and renders a global `noindex` directive into each route. The mode is declared, never inferred: `PORTFOLIO_DISCOVERY` is the only input, and a build that declares nothing produces a preview, so an artifact that invites crawling is produced only on purpose. Set `PORTFOLIO_DISCOVERY=production` to reproduce and verify a production artifact locally; the hosted builds declare it per Workers Builds trigger. The declaration table, the per-trigger build settings, and the hosted rule that adds `X-Robots-Tag: noindex, follow` to production 404 responses are in [the deployment runbook](deployment/cloudflare-workers-builds.md).
 
@@ -43,6 +43,8 @@ Every canonical route carries a Social card of its own, drawn into the generated
 ## Image delivery
 
 Every picture a Published detail's body renders is published twice: as the committed file it was authored against, and as Responsive image variants — animated WebP at the reading column's width and at twice it, neither ever wider than the source. A Figure offers the variants and falls back to the committed file, so the picture never depends on the delivery having worked, and a variant is published only where it is smaller than the file it stands in front of. Across the corpus that is 7.3MB of committed screenshots and recordings against 2.9MB delivered to a standard display.
+
+To give a picture a dark version, commit one of the same size beside it with `-dark` before the extension (`board.png`, `board-dark.png`) and declare it in the manifest. The Markdown stays as it is: the Figure finds the file, shows it in dark mode, and the browser downloads only the one on show.
 
 `contracts/image-delivery.contract.ts` owns the format, the widths, the naming and those two rules; `modules/image-delivery.ts` carries them out, encoding with `sharp` into `.data/image-delivery/` and handing the results to Nitro as a public asset directory, so nothing generated is ever committed under `public/`. The offer is written into the stored body while content is parsed, beside the caption and the intrinsic size, which is why the module drops the content database whenever what it encoded changed.
 

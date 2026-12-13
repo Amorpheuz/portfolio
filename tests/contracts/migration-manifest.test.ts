@@ -42,6 +42,7 @@ describe('Migration manifest', () => {
     ])
     expect(manifest.documents.projects).toEqual([
       { source: 'src/projects/admission-system.mdx', target: 'content/projects/admission-system.md', canonicalRoute: '/projects/admission-system' },
+      { target: 'content/projects/chavi-viz.md', canonicalRoute: '/projects/chavi-viz' },
       { source: 'src/projects/commiticons.mdx', target: 'content/projects/commiticons.md', canonicalRoute: '/projects/commiticons' },
       { target: 'content/projects/cot.md', canonicalRoute: '/projects/cot' },
       { source: 'src/projects/furmiliar.mdx', target: 'content/projects/furmiliar.md', canonicalRoute: '/projects/furmiliar' },
@@ -57,6 +58,7 @@ describe('Migration manifest', () => {
       '/projects',
       '/posts',
       '/projects/admission-system',
+      '/projects/chavi-viz',
       '/projects/commiticons',
       '/projects/cot',
       '/projects/furmiliar',
@@ -114,11 +116,11 @@ describe('Migration manifest', () => {
     ])
   })
 
-  it('represents all twenty authored documents', async () => {
+  it('represents all twenty-one authored documents', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
     const documents = manifestDocuments(manifest)
 
-    expect(documents).toHaveLength(20)
+    expect(documents).toHaveLength(21)
     expect(documents.map(document => document.canonicalRoute).toSorted())
       .toEqual([...manifest.canonicalRoutes].toSorted())
   })
@@ -142,15 +144,18 @@ describe('Migration manifest', () => {
     )
   })
 
+  // An asset added with a document written here has no legacy `source`, so it says in
+  // `origin` where its bytes came from instead.
   it('records byte-identical local portrait, general, and project assets', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 
-    expect(manifest.localAssets).toHaveLength(13)
+    expect(manifest.localAssets).toHaveLength(15)
 
     for (const asset of manifest.localAssets) {
       const bytes = await readFile(new URL(asset.target, repositoryRoot))
       const checksum = createHash('sha256').update(bytes).digest('hex')
       expect(checksum, asset.target).toBe(asset.sha256)
+      expect(asset.source ?? asset.origin, asset.target).toBeTruthy()
     }
   })
 
