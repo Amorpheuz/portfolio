@@ -128,7 +128,7 @@ export const spotCheckBrowsers = ['Firefox', 'Safari'] as const
 
 /**
  * What the spot-check opens in each of those engines. Naming the surfaces is the same
- * argument as listing the 21 pages one at a time: a ticked `Firefox` on its own asserts
+ * argument as listing the 22 pages one at a time: a ticked `Firefox` on its own asserts
  * nothing about what was actually looked at.
  */
 export const spotCheckSurfaces = [

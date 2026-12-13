@@ -40,6 +40,7 @@ thing that deploys this site. Don't run them locally.
 | Path | What it holds |
 | --- | --- |
 | `content/pages/`, `content/posts/`, `content/projects/` | The pages, posts and project write-ups, in Markdown |
+| `content/keyboards/` | One page per keyboard under `/uses/`: its Markdown, with its layout and keymap as [chavi-viz](https://chavi.amorpheuz.dev/) JSON beside it |
 | `content/data/` | The structured records behind the About page: experience, education, socials and site settings |
 | `resume/` | The resume's Markdown source and the PDF drawn from it |
 | `app/` | The Nuxt application: pages, components, composables |

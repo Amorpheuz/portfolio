@@ -54,6 +54,7 @@ const routes = [
   { path: '/', heading: `I’m Yash Dave, a senior software engineer at Harness${newTabNotice}.`, active: undefined },
   { path: '/about', heading: 'About me', active: 'About' },
   { path: '/uses', heading: 'Uses', active: 'Uses' },
+  { path: '/uses/eave65', heading: 'Swagkeys Eave65 Plus', active: 'Uses' },
   { path: '/projects', heading: 'Projects', active: 'Projects' },
   { path: '/posts', heading: 'Posts', active: 'Posts' }
 ]
@@ -1608,5 +1609,34 @@ test.describe('project figures', () => {
     await expect(figure).toHaveCount(1)
     await expect(figure.locator('figcaption')).toHaveCount(0)
     await expect(figure.locator('img')).toHaveAttribute('alt', 'Commiticons Demo')
+  })
+})
+
+test.describe('keyboard page', () => {
+  test('switches Layers from the keycaps, the keyboard and the Fn key on the board', async ({ page }) => {
+    await page.goto('/uses/eave65')
+
+    const keymap = page.getByRole('region', { name: 'Keymap', exact: true })
+    const [base, fn] = [keymap.getByRole('radio', { name: 'Base' }), keymap.getByRole('radio', { name: 'Fn' })]
+    const boundKeys = keymap.locator('.chavi-key:not([data-binding])').filter({ visible: true })
+
+    await expect(base).toBeChecked()
+    await expect(boundKeys).toHaveCount(68)
+    await expect(keymap.getByText('Letters, numbers and navigation')).toBeVisible()
+
+    // The line under the heading counts the keys Fn changes, so it has to match the keymap.
+    await keymap.locator('.chavi-tab', { hasText: 'Fn' }).click()
+    await expect(fn).toBeChecked()
+    await expect(boundKeys).toHaveCount(25)
+    await expect(keymap.getByText('25 keys: F-row, media, Unicode, lights')).toBeVisible()
+    await expect(keymap.getByText('Letters, numbers and navigation')).toBeHidden()
+
+    // The radio is hidden, so its keycap is what shows where the keyboard is.
+    await fn.press('ArrowLeft')
+    await expect(base).toBeChecked()
+    await expect(keymap.locator('.chavi-tab', { hasText: 'Base' })).toHaveCSS('outline-style', 'solid')
+
+    await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
+    await expect(fn).toBeChecked()
   })
 })

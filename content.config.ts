@@ -1,5 +1,5 @@
 import { defineCollection, defineContentConfig } from '@nuxt/content'
-import { generalPageSchema, portfolioDataSchema, postSchema, projectSchema } from './lib/content.schema'
+import { generalPageSchema, keyboardSchema, portfolioDataSchema, postSchema, projectSchema } from './lib/content.schema'
 import { definePublishedDocumentSource } from './lib/content.sources'
 
 export default defineContentConfig({
@@ -11,6 +11,14 @@ export default defineContentConfig({
         prefix: ''
       },
       schema: generalPageSchema
+    }),
+    keyboards: defineCollection({
+      type: 'page',
+      source: {
+        include: 'keyboards/*.md',
+        prefix: '/uses'
+      },
+      schema: keyboardSchema
     }),
     projects: defineCollection({
       type: 'page',

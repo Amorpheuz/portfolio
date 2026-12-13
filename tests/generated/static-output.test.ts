@@ -40,6 +40,7 @@ const routes = [
   { file: 'index.html', route: '/', canonical: 'https://amorpheuz.dev/', content: 'Yash Dave' },
   { file: 'about.html', route: '/about', canonical: 'https://amorpheuz.dev/about', content: 'About me' },
   { file: 'uses.html', route: '/uses', canonical: 'https://amorpheuz.dev/uses', content: 'Uses' },
+  { file: 'uses/eave65.html', route: '/uses/eave65', canonical: 'https://amorpheuz.dev/uses/eave65', content: 'What Fn adds' },
   { file: 'projects.html', route: '/projects', canonical: 'https://amorpheuz.dev/projects', content: 'Furmiliar' },
   { file: 'posts.html', route: '/posts', canonical: 'https://amorpheuz.dev/posts', content: 'Commiticons - Hashes are boring, Identify commits with Avatars via Actions' }
 ]
@@ -294,7 +295,7 @@ describe('Generated site', () => {
   it('generates public output for every Canonical URL in the Migration manifest', async () => {
     const manifest = JSON.parse(await readFile(new URL('migration/manifest.json', repositoryRoot), 'utf8'))
 
-    expect(manifest.canonicalRoutes).toHaveLength(21)
+    expect(manifest.canonicalRoutes).toHaveLength(22)
 
     for (const route of manifest.canonicalRoutes) {
       const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`

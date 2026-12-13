@@ -4,14 +4,14 @@
  *
  * The usability gate asks its questions per architecture rather than per route: an
  * accessibility violation, a broken landmark, or an overflow at 360px belongs to the
- * composition that produced it, so checking all 21 Canonical URLs would re-ask one
+ * composition that produced it, so checking all 22 Canonical URLs would re-ask one
  * question six or seven times while telling nobody anything new. What makes two
  * surfaces distinct is which Modules compose the document, not which content it
  * carries.
  *
- * By that test the corpus contains five architectures. Four are compositions inside
+ * By that test the corpus contains six architectures. Five are compositions inside
  * the Portfolio shell, which owns the header, primary navigation, footer, and skip
- * link. The fifth is the Missing route, which deliberately does not use the shell at
+ * link. The sixth is the Missing route, which deliberately does not use the shell at
  * all and supplies its own main-content landmark and a header carrying nothing but the
  * site name.
  *
@@ -19,8 +19,8 @@
  * index listing project rows or post rows, a Published detail carrying a project's
  * resource links or a post's dates and tags — both variants are kept, because the
  * difference is a different DOM rather than different prose. That is also why the
- * evidence set the specification names is exactly this list: Home, About, Uses, both
- * Collection indexes, both Published detail variants, and the Missing route.
+ * evidence set the specification names is exactly this list: Home, About, Uses, a
+ * keyboard, both Collection indexes, both Published detail variants, and the Missing route.
  *
  * The index once shipped two presentations that were obviously distinct: Projects as an
  * image-capable grid of cards, Posts as a dated list. The redesign retired the grid, and
@@ -76,6 +76,9 @@ export const landing: PageArchitecture = { id: 'landing', portfolioShell: true, 
 /** About and Uses: the shell around one linear authored page. */
 export const editorialPage: PageArchitecture = { id: 'editorial-page', portfolioShell: true, contractedBrowserReports: [] }
 
+/** A keyboard under Uses: the shell around its specs, its keymap and its authored sections. */
+export const keyboardPage: PageArchitecture = { id: 'keyboard-page', portfolioShell: true, contractedBrowserReports: [] }
+
 /** Projects and Posts: the shell around the Collection index module. */
 export const collectionIndex: PageArchitecture = { id: 'collection-index', portfolioShell: true, contractedBrowserReports: [] }
 
@@ -115,6 +118,7 @@ export const renderedSurfaces: readonly RenderedSurface[] = [
   { name: 'Home', route: '/', architecture: landing },
   { name: 'About', route: '/about', architecture: editorialPage },
   { name: 'Uses', route: '/uses', architecture: editorialPage },
+  { name: 'Keyboard', route: '/uses/eave65', architecture: keyboardPage },
   { name: 'Projects index', route: '/projects', architecture: collectionIndex },
   { name: 'Posts index', route: '/posts', architecture: collectionIndex },
   { name: 'Project detail', route: '/projects/commiticons', architecture: publishedDetail },

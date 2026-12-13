@@ -28,6 +28,12 @@
         "canonicalRoute": "/posts"
       }
     ],
+    "keyboards": [
+      {
+        "target": "content/keyboards/eave65.md",
+        "canonicalRoute": "/uses/eave65"
+      }
+    ],
     "projects": [
       {
         "source": "src/projects/admission-system.mdx",
@@ -114,6 +120,7 @@
     "/",
     "/about",
     "/uses",
+    "/uses/eave65",
     "/projects",
     "/posts",
     "/projects/admission-system",
@@ -791,6 +798,7 @@
     {
       "href": "https://geekhack.org/index.php?topic=124118.0",
       "sources": [
+        "content/keyboards/eave65.md",
         "content/pages/uses.md"
       ]
     },
@@ -1150,6 +1158,7 @@
     {
       "href": "https://novelkeys.com/products/cherry-industrial-keys",
       "sources": [
+        "content/keyboards/eave65.md",
         "content/pages/uses.md"
       ]
     },

@@ -19,7 +19,7 @@
 import { isElement } from './content.figures'
 import type { BodyElement, BodyNode } from './content.figures'
 
-/** A named section of the page; `app/pages/uses.vue` maps it onto `MarginSection`. */
+/** A named section of the page; `app/components/UsesDocument.vue` maps it onto `MarginSection`. */
 export const usesSectionTag = 'uses-section'
 
 /** What the margin calls the words the page opens with. */

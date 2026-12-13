@@ -29,8 +29,8 @@ import { canonicalOrigin } from '../contracts/routes.contract'
  * is already written, so the notice reaches the link and nothing else.
  */
 
-/** The one document whose lists are tool names and descriptions rather than prose. */
-const usesPage = 'pages/uses.md'
+/** The documents whose lists are names and descriptions rather than prose. */
+const isUsesDocument = (id: string) => id.endsWith('pages/uses.md') || id.startsWith('keyboards/')
 
 const publicDirectory = new URL('../public/', import.meta.url)
 
@@ -147,7 +147,7 @@ export default defineTransformer({
       return file
     }
 
-    const value = file.id.endsWith(usesPage) ? sectionUsesDefinitions(body.value) : await withFigures(body.value)
+    const value = isUsesDocument(file.id) ? sectionUsesDefinitions(body.value) : await withFigures(body.value)
 
     return { ...file, body: { ...body, value: markNewTabLinks(value, canonicalOrigin) } }
   }

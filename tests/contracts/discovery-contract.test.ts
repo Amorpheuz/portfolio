@@ -32,19 +32,19 @@ describe('Discovery contract', () => {
     const manifest = JSON.parse(await readFile(new URL('migration/manifest.json', repositoryRoot), 'utf8'))
 
     expect(canonicalRoutes).toEqual(manifest.canonicalRoutes)
-    expect(canonicalRoutes).toHaveLength(21)
+    expect(canonicalRoutes).toHaveLength(22)
   })
 
-  it('advertises exactly the twenty-two Indexable resources', () => {
+  it('advertises exactly the twenty-three Indexable resources', () => {
     expect(indexableResources).toEqual([...canonicalRoutes, '/resume.pdf'])
-    expect(indexableResources).toHaveLength(22)
+    expect(indexableResources).toHaveLength(23)
   })
 
-  it('renders one sitemap of twenty-two absolute apex HTTPS locations with the slashless policy', () => {
+  it('renders one sitemap of twenty-three absolute apex HTTPS locations with the slashless policy', () => {
     const locations = sitemapLocations()
 
-    expect(locations).toHaveLength(22)
-    expect(new Set(locations).size).toBe(22)
+    expect(locations).toHaveLength(23)
+    expect(new Set(locations).size).toBe(23)
     expect(locations[0]).toBe('https://amorpheuz.dev/')
 
     for (const location of locations) {

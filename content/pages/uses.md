@@ -26,7 +26,7 @@ consider adding it to [uses.tech](https://uses.tech/) by [Wes Bos](https://twitt
 
 - Laptop - 14-inch MacBook Pro with the M5 chip, 16 GB of memory and 512 GB of storage.
 - Monitor - [LG 32UN880-B](https://www.lg.com/in/monitors/uhd-4k-5k/32un880-b/) (31.5-inch, 3840x2160).
-- Keyboard - [Swagkeys Eave65 Plus](https://swagkeys.com/products/sw-eave65) in transparent orange with a polycarbonate plate, [HMX Sugar Rush](https://geekhack.org/index.php?topic=124118.0) switches and NovelKeys [Cherry Industrial Keys](https://novelkeys.com/products/cherry-industrial-keys).
+- Keyboard - [Swagkeys Eave65 Plus](https://swagkeys.com/products/sw-eave65) in transparent orange with a polycarbonate plate, [HMX Sugar Rush](https://geekhack.org/index.php?topic=124118.0) switches and NovelKeys [Cherry Industrial Keys](https://novelkeys.com/products/cherry-industrial-keys). [See its keymap](/uses/eave65).
 - Mouse - [Logitech MX Master 3S](https://www.logitech.com/en-in/shop/p/mx-master-3s.910-006561).
 - Webcam - [Logitech C920 HD Pro](https://www.logitech.com/en-gb/shop/p/c920-pro-hd-webcam).
 
