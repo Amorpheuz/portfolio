@@ -58,12 +58,12 @@ describe('Generated image delivery', () => {
   })
 
   /**
-   * The whole corpus, offered. Nineteen screenshots and recordings across six projects
+   * The whole corpus, offered. Twenty screenshots and recordings across six projects
    * and four posts, each one in the modern format with the committed file behind it —
    * so a browser that takes neither the format nor the element still shows the picture.
    */
   it('offers every published picture in the modern format, over its committed file', () => {
-    expect(figures).toHaveLength(19)
+    expect(figures).toHaveLength(20)
 
     for (const figure of figures) {
       // The fallback is unconditional: the committed file, at the path the author

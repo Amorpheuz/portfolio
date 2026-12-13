@@ -62,13 +62,13 @@ test('names its sections in order, each an h2 labelling its region', async ({ pa
 test('gives each project its title, description, technologies and year', async ({ page }) => {
   await page.goto('/')
 
-  const cot = section(page, 'Projects').getByRole('listitem').first()
-  await expect(cot.getByRole('heading', { level: 3 }).getByRole('link', { name: 'cot', exact: true }))
-    .toHaveAttribute('href', '/projects/cot')
-  await expect(cot).toContainText('A self-hosted observability tool that traces Claude Code, Cursor, and Codex sessions on your own machine.')
-  await expect(cot).toContainText('Python, FastAPI, TypeScript, React, SQLite')
-  await expect(cot.locator('time')).toHaveText('2026')
-  await expect(cot.locator('time')).toHaveAttribute('datetime', '2026-07-01')
+  const chaviViz = section(page, 'Projects').getByRole('listitem').first()
+  await expect(chaviViz.getByRole('heading', { level: 3 }).getByRole('link', { name: 'chavi-viz', exact: true }))
+    .toHaveAttribute('href', '/projects/chavi-viz')
+  await expect(chaviViz).toContainText('An npm package that draws keyboard layouts and keymaps as accessible HTML that needs no JavaScript.')
+  await expect(chaviViz).toContainText('TypeScript, CSS, Node.js, Astro')
+  await expect(chaviViz.locator('time')).toHaveText('2026')
+  await expect(chaviViz.locator('time')).toHaveAttribute('datetime', '2026-12-12')
 })
 
 test('gives each post its title and month', async ({ page }) => {

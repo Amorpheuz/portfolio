@@ -42,7 +42,7 @@ describe('Generated figures', () => {
   /**
    * The corpus is the reason the rule exists, so a build that stopped applying it to
    * some of it should fail here rather than quietly publish two presentations. The
-   * count is the corpus's own: nineteen screenshots across six projects and four posts.
+   * count is the corpus's own: twenty screenshots across six projects and four posts.
    *
    * This is also what guards the rule's one limit. The pairing reads a body's own
    * sequence, so an image written inside a list item, a table or a quotation would not
@@ -55,7 +55,7 @@ describe('Generated figures', () => {
       expect(outsideFigures(html), path).not.toMatch(/<img\s/)
     }
 
-    expect(details.flatMap(detail => detail.figures)).toHaveLength(19)
+    expect(details.flatMap(detail => detail.figures)).toHaveLength(20)
   })
 
   /**

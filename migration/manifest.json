@@ -35,6 +35,10 @@
         "canonicalRoute": "/projects/admission-system"
       },
       {
+        "target": "content/projects/chavi-viz.md",
+        "canonicalRoute": "/projects/chavi-viz"
+      },
+      {
         "source": "src/projects/commiticons.mdx",
         "target": "content/projects/commiticons.md",
         "canonicalRoute": "/projects/commiticons"
@@ -113,6 +117,7 @@
     "/projects",
     "/posts",
     "/projects/admission-system",
+    "/projects/chavi-viz",
     "/projects/commiticons",
     "/projects/cot",
     "/projects/furmiliar",
@@ -374,6 +379,11 @@
       "source": "static/images/project-images/donation-pwa.jpg",
       "target": "public/images/projects/intelligent-donor/donation-pwa.jpg",
       "sha256": "edac7a7c8c60945479d757988f1c854071b621e88bcf74e32fba0af669bf9466"
+    },
+    {
+      "target": "public/images/projects/chavi-viz/board.png",
+      "origin": "Drawn by chavi-viz for its own README (.github/assets/board-light.png in Amorpheuz/chavi-viz), then set on white with a margin, because the original is transparent and its ink would vanish on the dark page.",
+      "sha256": "48de7f89acb20ed18019beeafb1d9b2d7cb21c69624389b77df1830efa100bf7"
     }
   ],
   "repositoryAssets": [
@@ -521,6 +531,18 @@
       "href": "https://bloggingfordevs.com/",
       "sources": [
         "content/posts/i-have-a-portfolio-now.md"
+      ]
+    },
+    {
+      "href": "https://chavi.amorpheuz.dev/",
+      "sources": [
+        "content/projects/chavi-viz.md"
+      ]
+    },
+    {
+      "href": "https://chavi.amorpheuz.dev/playground/",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {
@@ -819,6 +841,12 @@
       "href": "https://github.com/Amorpheuz/Commiticons/issues/new",
       "sources": [
         "content/projects/commiticons.md"
+      ]
+    },
+    {
+      "href": "https://github.com/Amorpheuz/chavi-viz",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {
@@ -1365,6 +1393,12 @@
       "href": "https://www.nerdfonts.com/font-downloads",
       "sources": [
         "content/pages/uses.md"
+      ]
+    },
+    {
+      "href": "https://www.npmjs.com/package/chavi-viz",
+      "sources": [
+        "content/projects/chavi-viz.md"
       ]
     },
     {

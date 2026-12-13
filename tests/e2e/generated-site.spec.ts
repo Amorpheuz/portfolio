@@ -59,6 +59,7 @@ const routes = [
 ]
 
 const projectRoutes = [
+  { path: '/projects/chavi-viz', heading: 'chavi-viz', body: 'draws a keyboard on a web page', resource: ['Amorpheuz/chavi-viz', 'https://github.com/Amorpheuz/chavi-viz'] },
   { path: '/projects/cot', heading: 'cot', body: 'with no cloud service and no account', resource: ['cot-intelligence/cot', 'https://github.com/cot-intelligence/cot'] },
   { path: '/projects/pin', heading: 'pin', body: 'resolves a version to the hash behind it', resource: ['pin.actsense.dev', 'https://pin.actsense.dev/'] },
   { path: '/projects/furmiliar', heading: 'Furmiliar', body: 'Fur~miliar is a Vue.js app', resource: ['Amorpheuz/fur-miliar', 'https://github.com/Amorpheuz/fur-miliar'] },
@@ -677,10 +678,10 @@ test('Projects and Home expose the same deterministic published selection', asyn
 
   await page.goto('/projects')
   const projectLinks = page.locator('main a[href^="/projects/"]')
-  await expect(projectLinks).toHaveCount(8)
+  await expect(projectLinks).toHaveCount(9)
   await expect(projectLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))).resolves.toEqual(expectedPaths)
 
-  // Home lists at most seven, so the oldest of the eight is left to "All projects".
+  // Home lists at most seven, so the two oldest of the nine are left to "All projects".
   await page.goto('/')
   const selectedProjectLinks = page.locator('main a[href^="/projects/"]')
   await expect(selectedProjectLinks).toHaveCount(7)
@@ -898,6 +899,7 @@ test('all localized 2020 post media loads with meaningful alternative text', asy
 
 test('all authored project media loads with meaningful alternative text', async ({ page }) => {
   const routesWithLocalScreenshots = [
+    ['/projects/chavi-viz', 1],
     ['/projects/furmiliar', 2],
     ['/projects/gadget-cms', 4],
     ['/projects/admission-system', 3],

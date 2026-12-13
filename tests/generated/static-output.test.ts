@@ -127,7 +127,7 @@ describe('Generated site', () => {
     const projectsHtml = await readFile(new URL('projects.html', generatedDirectory), 'utf8')
     const postsHtml = await readFile(new URL('posts.html', generatedDirectory), 'utf8')
 
-    expect(projectsHtml).toContain('8 projects')
+    expect(projectsHtml).toContain('9 projects')
     expect(postsHtml).toContain('7 posts')
   })
 
@@ -294,7 +294,7 @@ describe('Generated site', () => {
   it('generates public output for every Canonical URL in the Migration manifest', async () => {
     const manifest = JSON.parse(await readFile(new URL('migration/manifest.json', repositoryRoot), 'utf8'))
 
-    expect(manifest.canonicalRoutes).toHaveLength(20)
+    expect(manifest.canonicalRoutes).toHaveLength(21)
 
     for (const route of manifest.canonicalRoutes) {
       const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`
@@ -312,6 +312,7 @@ describe('Generated site', () => {
     // Ordered by link rather than by title, because a title as short as `cot` or `pin`
     // also turns up inside other words on the page.
     const expectedOrder = [
+      'chavi-viz',
       'cot',
       'pin',
       'furmiliar',
@@ -330,7 +331,7 @@ describe('Generated site', () => {
       }
     }
 
-    // Eight is past Home's seven, so the oldest drops off and "All projects" follows.
+    // Nine is past Home's seven, so the two oldest drop off and "All projects" follows.
     const onHome = expectedOrder.slice(0, 7)
 
     for (const [index, link] of onHome.entries()) {
@@ -341,12 +342,16 @@ describe('Generated site', () => {
       }
     }
 
-    expect(homeHtml).not.toContain(expectedOrder[7])
+    for (const link of expectedOrder.slice(7)) {
+      expect(homeHtml, link).not.toContain(link)
+    }
+
     expect(homeHtml).toContain('All projects')
   })
 
-  it('prerenders the eight Canonical project details', async () => {
+  it('prerenders the nine Canonical project details', async () => {
     const slugs = [
+      'chavi-viz',
       'cot',
       'pin',
       'furmiliar',
@@ -372,6 +377,7 @@ describe('Generated site', () => {
 
     expect(files.filter(file => file.endsWith('.html')).toSorted()).toEqual([
       'admission-system.html',
+      'chavi-viz.html',
       'commiticons.html',
       'cot.html',
       'furmiliar.html',
