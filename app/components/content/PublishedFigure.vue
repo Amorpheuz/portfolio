@@ -14,9 +14,9 @@ import { deliveryMediaType, deliverySizes, srcsetOf } from '~~/contracts/image-d
  * The image states its intrinsic size, so the browser holds its space before it arrives
  * and a project's screenshots no longer push the text down as they load. It is never
  * cropped: a screenshot is evidence of the shipped thing, so it keeps its whole height
- * and its own colours in both Colour modes.
+ * and its own colours in both Colour modes, unless it was given a dark counterpart.
  *
- * A picture with a dark counterpart is drawn twice and shown once. The stylesheet picks
+ * Such a picture is drawn twice and shown once. The stylesheet picks
  * by the `dark` class rather than a `<source media>` asking the system, because the
  * reader's own choice of Colour mode can differ from the system's. Both are lazy, which
  * is what stops a browser fetching the one that is not displayed.
@@ -25,8 +25,8 @@ const props = defineProps<FigureProps>()
 
 const pictures = computed(() => props.dark
   ? [
-      { src: props.src, variants: props.variants, mode: 'published-picture-light' },
-      { ...props.dark, mode: 'published-picture-dark' }
+      { src: props.src, variants: props.variants, mode: 'light' },
+      { ...props.dark, mode: 'dark' }
     ]
   : [{ src: props.src, variants: props.variants, mode: undefined }])
 </script>
@@ -47,7 +47,7 @@ const pictures = computed(() => props.dark
     <picture
       v-for="picture in pictures"
       :key="picture.src"
-      :class="picture.mode"
+      :data-picture-mode="picture.mode"
     >
       <source
         v-if="picture.variants?.length"
@@ -88,12 +88,12 @@ const pictures = computed(() => props.dark
   display: block;
 }
 
-.published-figure .published-picture-dark,
-.dark .published-figure .published-picture-light {
+.published-figure [data-picture-mode="dark"],
+.dark .published-figure [data-picture-mode="light"] {
   display: none;
 }
 
-.dark .published-figure .published-picture-dark {
+.dark .published-figure [data-picture-mode="dark"] {
   display: block;
 }
 

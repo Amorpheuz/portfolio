@@ -12,7 +12,7 @@ review unticked. Fill fields in place, leaving `unrecorded` where nothing is kno
 tick a box only when that review has actually been performed.
 
 `contracts/acceptance.contract.ts` owns the structure. Sections, fields, and the page, width,
-browser, and resume lists below are derived there rather than typed here, so a twenty-first
+browser, and resume lists below are derived there rather than typed here, so a new
 Canonical URL fails this report until it has been reviewed too.
 
 ## Candidate

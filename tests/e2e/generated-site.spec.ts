@@ -1550,7 +1550,7 @@ test.describe('project figures', () => {
    * A picture with a dark counterpart follows the page's Colour mode, so it follows the
    * toggle against the system's preference, and only the one on show is downloaded.
    */
-  test('shows a picture’s dark counterpart in dark mode, fetching each only once it shows', async ({ page }) => {
+  test('shows a picture’s dark counterpart once the button picks dark mode, and fetches it only then', async ({ page }) => {
     const fetched: string[] = []
     page.on('request', request => fetched.push(new URL(request.url()).pathname))
 
@@ -1581,6 +1581,23 @@ test.describe('project figures', () => {
     // The two are one size, so nothing on the page moves.
     const after = (await dark.boundingBox())!
     expect([after.width, after.height]).toEqual([before.width, before.height])
+  })
+
+  test('opens on the dark counterpart where the system asks for dark, without fetching the light one', async ({ page }) => {
+    const fetched: string[] = []
+    page.on('request', request => fetched.push(new URL(request.url()).pathname))
+
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/projects/chavi-viz')
+
+    const [light, dark] = [page.locator('.published-figure img').nth(0), page.locator('.published-figure img').nth(1)]
+    await dark.scrollIntoViewIfNeeded()
+    await expect.poll(() => dark.evaluate((element: HTMLImageElement) => element.naturalWidth > 0)).toBe(true)
+    await expect(light).toBeHidden()
+
+    const boards = fetched.filter(path => path.includes('/board'))
+    expect(boards).not.toEqual([])
+    expect(boards.filter(path => !path.includes('/board-dark'))).toEqual([])
   })
 
   // The demo recording carries no words of the author's, so it is a figure without one.

@@ -156,8 +156,8 @@ function code(value: string): string {
  * The manual reviews, each an exhaustive checklist rather than a paragraph.
  *
  * The page parity list is derived from the Canonical URL inventory instead of being
- * typed out, so a report cannot review seventeen pages and look complete, and a
- * nineteenth Canonical URL would fail the gate until it is reviewed too.
+ * typed out, so a report cannot leave a page out and look complete, and a new
+ * Canonical URL fails the gate until it is reviewed too.
  */
 export const reviewSections: readonly ReviewSection[] = [
   { heading: 'Page parity review', items: canonicalRoutes.map(code) },

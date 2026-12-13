@@ -72,7 +72,7 @@ export const deliverySizes
  * The one modern format every offered variant is encoded in.
  *
  * WebP is the only format that answers the whole corpus with one encoder: it is the
- * only widely delivered modern format that carries animation, and six of the nineteen
+ * only widely delivered modern format that carries animation, and six of the
  * pictures this site publishes are animated. Offering a second format would mean
  * offering it for the screenshots alone and leaving the recordings — which are the
  * bytes — to the format that already handles them, for a second encode of the part
