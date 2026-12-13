@@ -1,7 +1,8 @@
 import { expect, test } from '../support/rendered-page'
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { canonicalOrigin, canonicalRoutes, publishedResumeDocuments } from '../../contracts/routes.contract'
 import { socialCardDirectory } from '../../contracts/social-card.contract'
+import { keymapOf, openFnLayer } from '../support/keyboard-layers'
 import { box, readingColumnOffset, subpixelTolerance, tokenColor } from '../support/layout'
 import { missingRouteSurface, newTabNotice, primaryNavigationLabels } from '../support/page-architectures'
 import { expectedTitleOf } from '../support/page-metadata'
@@ -1616,7 +1617,7 @@ test.describe('keyboard page', () => {
   test('switches Layers from the keycaps, the keyboard and the Fn key on the board', async ({ page }) => {
     await page.goto('/uses/eave65')
 
-    const keymap = page.getByRole('region', { name: 'Keymap', exact: true })
+    const keymap = keymapOf(page)
     const [base, fn] = [keymap.getByRole('radio', { name: 'Base' }), keymap.getByRole('radio', { name: 'Fn' })]
     const boundKeys = keymap.locator('.chavi-key:not([data-binding])').filter({ visible: true })
 
@@ -1640,16 +1641,37 @@ test.describe('keyboard page', () => {
     await expect(fn).toBeChecked()
   })
 
-  test('still tells faded keys apart when the system picks the colours', async ({ page }) => {
+  test('tells its states apart when the system picks the colours', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' })
     await page.goto('/uses/eave65')
 
-    const keymap = page.getByRole('region', { name: 'Keymap', exact: true })
-    await keymap.locator('.chavi-tab', { hasText: 'Fn' }).click()
+    const keymap = keymapOf(page)
+    const chosen = keymap.locator('.chavi-switch:checked + .chavi-tab')
+    const outlineOf = async (tab: Locator) => await tab.evaluate(cap => getComputedStyle(cap, '::before').borderTopWidth)
+
+    // The chosen tab is told by its heavier outline, and the ring is left to mean focus alone.
+    expect(await outlineOf(chosen)).not.toBe(await outlineOf(keymap.locator('.chavi-tab', { hasText: 'Fn' })))
+    await expect(chosen).toHaveCSS('outline-style', 'none')
+    await keymap.getByRole('radio', { name: 'Base' }).press('ArrowRight')
+    await expect(chosen).toHaveText('Fn')
+    await expect(chosen).toHaveCSS('outline-style', 'solid')
 
     const colourOf = async (label: string) => await keymap.locator('.chavi-key')
       .filter({ visible: true, hasText: label }).first().evaluate(key => getComputedStyle(key).color)
 
     expect(await colourOf('Caps')).not.toBe(await colourOf('Linux'))
+  })
+
+  test('prints the whole board on A4 inside margins of an inch', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' })
+    await page.goto('/uses/eave65')
+
+    const printedWidth = async () =>
+      (await keymapOf(page).locator('.chavi-half').filter({ visible: true }).boundingBox())!.width
+
+    // A4 is 794px wide and the margins take 192px, then the page keeps its own gutters.
+    expect(await printedWidth()).toBeLessThanOrEqual(561)
+    await openFnLayer(page)
+    expect(await printedWidth()).toBeLessThanOrEqual(561)
   })
 })

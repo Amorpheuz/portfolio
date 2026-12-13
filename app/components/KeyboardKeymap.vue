@@ -36,11 +36,12 @@ const titleId = useId()
       </p>
     </div>
     <!-- chavi-viz escapes every Label, and both documents are committed here. -->
-    <!-- eslint-disable-next-line vue/no-v-html -->
+    <!-- eslint-disable vue/no-v-html -->
     <div
       class="keymap-board"
       v-html="board"
     />
+    <!-- eslint-enable vue/no-v-html -->
     <p class="keymap-hint">
       Pressing Fn on the board shows its layer too. Faded keys there do what they do on Base.
     </p>
@@ -354,10 +355,13 @@ const titleId = useId()
   }
 }
 
-/* Paper cannot scroll, so the board is scaled to fit it, and its caps keep their colours. */
+/*
+ * Paper cannot scroll, so the board is scaled to 558px, which fits A4 inside margins of an
+ * inch, and its caps keep their colours.
+ */
 @media print {
   .keymap .chavi-layer {
-    zoom: 0.7;
+    zoom: 0.64;
   }
 
   .keymap .chavi-tab,

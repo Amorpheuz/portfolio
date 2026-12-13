@@ -229,6 +229,13 @@ export const contentsRailSurface: RenderedSurface
   = renderedSurfaces.find(surface => surface.route === '/posts/wsl2-setup-dev-to-with-linux-but-on-windows')!
 
 /**
+ * The Keyboard page, whose second Layer is a Rendered surface no URL reaches: its keys are
+ * hidden until the Fn tab is pressed, and they are set in caps the first Layer never shows.
+ */
+export const keyboardSurface: RenderedSurface
+  = renderedSurfaces.find(surface => surface.architecture === keyboardPage)!
+
+/**
  * The portrait the profile record still carries and no surface renders. The design
  * allows it nowhere, and the file is still served, so the check that no page draws it
  * has to name it rather than trust that nothing links to it.

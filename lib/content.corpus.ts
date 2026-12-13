@@ -127,15 +127,22 @@ function scanDestinations(markdown: string, media: boolean): string[] {
 
 const frontmatterPattern = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/
 
+/** What one authored Markdown document's frontmatter says, before any contract reads it. */
+export function frontmatterOf(markdown: string): unknown {
+  const frontmatter = markdown.match(frontmatterPattern)?.[1]
+
+  return frontmatter === undefined ? undefined : parse(frontmatter)
+}
+
 /**
  * Every destination one authored Markdown document addresses, in document order: what
  * its frontmatter addresses first, since that is where it stands, then its body.
  */
 export function markdownDestinations(markdown: string): string[] {
-  const frontmatter = markdown.match(frontmatterPattern)?.[1]
+  const frontmatter = frontmatterOf(markdown)
 
   return [
-    ...frontmatter === undefined ? [] : dataDestinations(parse(frontmatter)),
+    ...frontmatter === undefined ? [] : dataDestinations(frontmatter),
     ...scanDestinations(markdown, false)
   ]
 }

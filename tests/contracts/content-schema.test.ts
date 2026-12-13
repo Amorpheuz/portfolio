@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { check, validate } from 'chavi-viz'
 import type { KeymapInput, Layout } from 'chavi-viz'
 import { describe, expect, it } from 'vitest'
-import { parse } from 'yaml'
+import { frontmatterOf } from '../../lib/content.corpus'
 import { generalPageSchema, keyboardSchema, portfolioDataSchema, postSchema, projectSchema } from '../../lib/content.schema'
 
 describe('General page authoring contract', () => {
@@ -47,7 +47,7 @@ describe('Keyboard page authoring contract', () => {
 
     for (const name of names) {
       const read = (extension: string) => readFile(new URL(`${name}.${extension}`, directory), 'utf8')
-      const { layerNotes } = keyboardSchema.parse(parse((await read('md')).split('---')[1]!))
+      const { layerNotes } = keyboardSchema.parse(frontmatterOf(await read('md')))
       const layout = validate(JSON.parse(await read('layout.json')))
       const keymap = validate(JSON.parse(await read('keymap.json')))
 

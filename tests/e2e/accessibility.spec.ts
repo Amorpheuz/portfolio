@@ -1,10 +1,12 @@
 import { writeFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { evidenceName, fileEvidence } from '../support/evidence'
+import { openFnLayer } from '../support/keyboard-layers'
 import { openContentsRail } from '../support/published-contents'
 import { openShellMenu } from '../support/shell-menu'
 import {
   contentsRailSurface,
+  keyboardSurface,
   narrowestViewport,
   proseLinkSurface,
   renderedSurfaces,
@@ -183,8 +185,8 @@ for (const preference of displayPreferences) {
 }
 
 /**
- * The collapsed navigation menu is the one rendered surface the route list cannot
- * reach: it exists only once the shell has collapsed and the visitor has opened it.
+ * The collapsed navigation menu is the first of three rendered surfaces the route list
+ * cannot reach: it exists only once the shell has collapsed and the visitor has opened it.
  * A result measured on the expanded header says nothing about it.
  */
 for (const colorScheme of colorSchemes) {
@@ -219,6 +221,23 @@ test.describe('the opened Contents rail', () => {
 
       const results = await auditPage(page)
       await attachReport(testInfo, evidenceName('opened-contents-rail', colorScheme), results)
+
+      expect(blockingViolations(results)).toEqual([])
+    })
+  }
+})
+
+/** The Layer a Keyboard page does not open with, whose faded keys no other surface shows. */
+test.describe('the Fn Layer of a keyboard', () => {
+  test.use({ pageArchitecture: keyboardSurface.architecture })
+
+  for (const colorScheme of colorSchemes) {
+    test(`carries no non-waivable accessibility violation in ${colorScheme} mode`, async ({ page }, testInfo) => {
+      await open(page, keyboardSurface.route, colorScheme, widestViewport)
+      await openFnLayer(page)
+
+      const results = await auditPage(page)
+      await attachReport(testInfo, evidenceName('keyboard-fn-layer', colorScheme), results)
 
       expect(blockingViolations(results)).toEqual([])
     })

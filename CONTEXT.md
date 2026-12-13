@@ -73,7 +73,7 @@ A distinct composition of shell and body Modules, identified by which Modules bu
 _Avoid_: Page type, template, layout variant
 
 **Rendered surface**:
-One instance of a Page architecture as a browser actually presents it, which is what usability verification opens, measures, and photographs. Usually a representative Canonical URL, but not always: two surfaces are reached by a press rather than an address — the collapsed navigation menu, and the Contents rail a reader opens where the margin has folded — and one architecture contributes two where it ships two materially different presentations.
+One instance of a Page architecture as a browser actually presents it, which is what usability verification opens, measures, and photographs. Usually a representative Canonical URL, but not always: three surfaces are reached by a press rather than an address — the collapsed navigation menu, the Contents rail a reader opens where the margin has folded, and the Layer a Keyboard page does not open with — and one architecture contributes two where it ships two materially different presentations.
 _Avoid_: Test page, sample route, screen
 
 **Page script**:

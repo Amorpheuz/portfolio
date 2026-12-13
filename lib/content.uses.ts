@@ -74,7 +74,7 @@ function splitEntry(item: BodyElement, section: string) {
 
   if (at === -1) {
     throw new Error(
-      `A ${section} entry on the Uses page names nothing: every entry reads "Name${separator}description".`
+      `A ${section} entry names nothing: every entry reads "Name${separator}description".`
     )
   }
 
@@ -146,7 +146,7 @@ export function sectionUsesDefinitions(nodes: BodyNode[]): BodyNode[] {
       // sections from where they wrote it.
       if (closing.length) {
         throw new Error(
-          `The Uses page puts words between its sections, above ${name}: a section's own `
+          `There are words between two sections, above ${name}: a section's own `
           + 'words go under its name, and the page\'s closing words go after its last section.'
         )
       }

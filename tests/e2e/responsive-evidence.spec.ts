@@ -1,8 +1,9 @@
 import { evidenceName, fileEvidence } from '../support/evidence'
 import { sidewaysOverflow } from '../support/layout'
+import { openFnLayer } from '../support/keyboard-layers'
 import { openContentsRail } from '../support/published-contents'
 import { openShellMenu } from '../support/shell-menu'
-import { contentsRailSurface, evidenceViewports, foldedViewports, narrowestViewport, renderedSurfaces } from '../support/page-architectures'
+import { contentsRailSurface, evidenceViewports, foldedViewports, keyboardSurface, narrowestViewport, renderedSurfaces } from '../support/page-architectures'
 import { expect, test } from '../support/rendered-page'
 
 /**
@@ -113,12 +114,12 @@ for (const surface of renderedSurfaces) {
 }
 
 /**
- * The two surfaces the route list cannot reach: measured and photographed like any
+ * The three surfaces the route list cannot reach: measured and photographed like any
  * other.
  *
- * Both exist only after a press — the Menu once the shell has collapsed, the Contents
- * rail once the margin has folded — and both add to the page rather than covering it.
- * So each is the widest thing on a narrow page at the moment it opens, which is exactly
+ * Each exists only after a press. A keyboard's Fn Layer takes the place of its first one
+ * at every width. The Menu once the shell has collapsed, and the Contents rail once the
+ * margin has folded, add to the page rather than covering it. So each of those two is the widest thing on a narrow page at the moment it opens, which is exactly
  * where a sideways scroll appears, and at two of the three agreed widths a third of
  * what a visitor can put on screen would otherwise be missing from the evidence.
  */
@@ -165,6 +166,30 @@ test.describe('the surfaces a press reveals', () => {
         await page.waitForLoadState('networkidle')
 
         const file = `${evidenceName('opened contents rail', viewport.name)}.png`
+        await fileEvidence(testInfo, 'screenshots', file, 'image/png', async path => await page.screenshot({ path, fullPage: true }))
+      })
+    }
+  })
+
+  test.describe('the Fn Layer of a keyboard', () => {
+    test.use({ pageArchitecture: keyboardSurface.architecture })
+
+    for (const viewport of evidenceViewports) {
+      test(`fits the viewport without unintended overflow at ${viewport.name}`, async ({ page }) => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height })
+        await page.goto(keyboardSurface.route)
+        await openFnLayer(page)
+
+        expect(await sidewaysOverflow(page), `the Fn Layer at ${viewport.name}`).toBeLessThanOrEqual(0)
+      })
+
+      test(`is photographed for owner review at ${viewport.name}`, async ({ page }, testInfo) => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height })
+        await page.goto(keyboardSurface.route)
+        await openFnLayer(page)
+        await page.waitForLoadState('networkidle')
+
+        const file = `${evidenceName('keyboard fn layer', viewport.name)}.png`
         await fileEvidence(testInfo, 'screenshots', file, 'image/png', async path => await page.screenshot({ path, fullPage: true }))
       })
     }

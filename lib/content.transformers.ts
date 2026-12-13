@@ -134,6 +134,15 @@ async function withFigures(nodes: BodyNode[]): Promise<BodyNode[]> {
   return value
 }
 
+/** The definition lists, with the document named in anything wrong with how it was written. */
+function withDefinitionLists(id: string, nodes: BodyNode[]): BodyNode[] {
+  try {
+    return sectionUsesDefinitions(nodes)
+  } catch (error) {
+    throw new Error(`${id}: ${(error as Error).message}`, { cause: error })
+  }
+}
+
 export default defineTransformer({
   name: 'published-content',
   extensions: ['.md'],
@@ -147,7 +156,7 @@ export default defineTransformer({
       return file
     }
 
-    const value = isUsesDocument(file.id) ? sectionUsesDefinitions(body.value) : await withFigures(body.value)
+    const value = isUsesDocument(file.id) ? withDefinitionLists(file.id, body.value) : await withFigures(body.value)
 
     return { ...file, body: { ...body, value: markNewTabLinks(value, canonicalOrigin) } }
   }
