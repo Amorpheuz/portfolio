@@ -204,8 +204,8 @@ importers:
         specifier: ^13.0.3
         version: 13.0.3
       chavi-viz:
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.2.0
+        version: 0.2.0
       image-meta:
         specifier: ^0.3.0
         version: 0.3.1
@@ -3510,8 +3510,8 @@ packages:
   character-reference-invalid@2.0.1:
     resolution: {integrity: sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==}
 
-  chavi-viz@0.1.1:
-    resolution: {integrity: sha512-k+gy8CG2KvpUOLpXNUH98jXgpeL5bufk7HLZ2gNcSzP9WaKfM4hcNZaD7QYwfO5QeofHi2fPyxMnf72EZYxcpw==}
+  chavi-viz@0.2.0:
+    resolution: {integrity: sha512-a7BgyjV/o58UQWbiCHCVnYpKBPPmJSxOd5orCV/2HyUa2rv1gw/znpDbmN39yfSfuIa0gx9TaZwwHgcsZ+vocg==}
     engines: {node: '>=22.23.4'}
     hasBin: true
 
@@ -10865,7 +10865,7 @@ snapshots:
 
   character-reference-invalid@2.0.1: {}
 
-  chavi-viz@0.1.1: {}
+  chavi-viz@0.2.0: {}
 
   chokidar@5.0.0:
     dependencies:

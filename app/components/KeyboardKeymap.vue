@@ -312,7 +312,7 @@ const titleId = useId()
 }
 
 .keymap .chavi-switch:focus-visible + .chavi-tab,
-.keymap .chavi-layer:focus-visible {
+.keymap .chavi-scroll:has(> .chavi-layer:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -396,7 +396,7 @@ const titleId = useId()
     margin-left: 0;
   }
 
-  .keymap .chavi-layer {
+  .keymap .chavi-scroll {
     margin-right: -20px;
   }
 }

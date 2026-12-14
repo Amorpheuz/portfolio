@@ -1641,6 +1641,24 @@ test.describe('keyboard page', () => {
     await expect(fn).toBeChecked()
   })
 
+  test('keeps its place on a phone when Fn on the board switches Layers', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/uses/eave65')
+
+    const keymap = keymapOf(page)
+    const tabs = keymap.locator('.chavi-tab')
+    const tabsAt = async () => await Promise.all([0, 1].map(async index => (await tabs.nth(index).boundingBox())!.x))
+    const before = await tabsAt()
+
+    await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
+    await expect(keymap.getByRole('radio', { name: 'Fn' })).toBeChecked()
+
+    // Fn as its own Layer draws it: the key that was just pressed.
+    await expect(keymap.locator('.chavi-key:has(.chavi-hold)').filter({ visible: true })).toBeInViewport({ ratio: 1 })
+    // The tabs stand outside the board, so they do not scroll away with it.
+    expect(await tabsAt()).toEqual(before)
+  })
+
   test('tells its states apart when the system picks the colours', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' })
     await page.goto('/uses/eave65')
