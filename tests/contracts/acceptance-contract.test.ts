@@ -127,7 +127,7 @@ describe('Report structure', () => {
     const parityItems = reviewSections.find(section => section.heading === 'Page parity review')!.items
 
     expect(parityItems).toEqual(canonicalRoutes.map(route => `\`${route}\``))
-    expect(parityItems).toHaveLength(21)
+    expect(parityItems).toHaveLength(22)
   })
 
   it('spot-checks every named surface in each manual engine, and leaves Chromium to the gate', () => {

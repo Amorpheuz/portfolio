@@ -33,7 +33,7 @@ The Published resume's PDF, drawn from its Markdown by `scripts/render-resume.ts
 _Avoid_: Resume template, generated resume
 
 **Indexable resource**:
-A production Canonical URL intentionally eligible for search results and listed in the sitemap: the 21 canonical HTML routes and `/resume.pdf`. Preview URLs, Legacy aliases, drafts, errors, and `/resume.md` are not Indexable resources.
+A production Canonical URL intentionally eligible for search results and listed in the sitemap: the 22 canonical HTML routes and `/resume.pdf`. Preview URLs, Legacy aliases, drafts, errors, and `/resume.md` are not Indexable resources.
 _Avoid_: Public route, crawlable URL
 
 **Social card**:
@@ -56,6 +56,10 @@ _Avoid_: Archive page, listing component
 The shared reading frame for one validated post or project document. It owns the way back to its Collection index, the title, the dates and tags in the margin — and, for a project, links to where its source and any live site are — the description as a lede, the rendered Markdown body, and the pager to the neighbouring documents in its Route namespace, while the route adapter owns lookup by Canonical URL. A document's frontmatter image is never rendered in the frame, and since every route gained a Social card of its own it is no longer its preview either: it reaches the document's structured data and nothing else.
 _Avoid_: Content page, detail component
 
+**Keyboard page**:
+One keyboard the Uses page lists, at `/uses/<name>`: what it is made of, its keymap drawn as keycaps by chavi-viz, and the owner's notes on it. The keymap is read from the board itself and committed as chavi-viz's two documents beside the page's Markdown. Two keycaps switch its Layers in CSS alone, so the page needs nothing from the Page script. Its keycaps are painted outside the Palette, as the Stock code theme is, in colours of their own that are all Warm. Layer, Label and Role are chavi-viz's terms and mean here what they mean there.
+_Avoid_: Keyboard detail, keymap page
+
 **Figure**:
 How every image in a Published detail's body is presented: the whole picture at the reading column's width, outlined by the rule hairline, with the author's own words beneath it. It is the presentation rather than the picture, so an image the author gave no words is a Figure too — one without a caption line, and without a number, because the numbering counts what a reader could name. The words are not authored as a caption: today's projects name a screenshot in a one-item list before it, and pairing the two is a rendering rule over the parsed body, which is why the Markdown never changed. A Figure offers its Responsive image variants over the committed file rather than replacing it, so what a visitor downloads follows the width they are reading at while the picture itself never depends on the delivery having worked. A picture committed with a dark counterpart beside it, the same name ending in `-dark`, shows that one in dark mode; every other picture keeps its own colours in both Colour modes.
 _Avoid_: Screenshot, illustration, captioned image
@@ -65,11 +69,11 @@ The index of its own sections that a Published detail offers beside the reading 
 _Avoid_: Table of contents, contents list, contents block, sidebar, TOC
 
 **Page architecture**:
-A distinct composition of shell and body Modules, identified by which Modules build the document rather than by which content it carries. Two Canonical URLs built the same way share one architecture, so usability verification asks its questions once per architecture and keeps both presentations of an architecture that ships two. The corpus has five: the landing page, the editorial page, the Collection index, the Published detail, and the self-contained Missing route.
+A distinct composition of shell and body Modules, identified by which Modules build the document rather than by which content it carries. Two Canonical URLs built the same way share one architecture, so usability verification asks its questions once per architecture and keeps both presentations of an architecture that ships two. The corpus has six: the landing page, the editorial page, the Keyboard page, the Collection index, the Published detail, and the self-contained Missing route.
 _Avoid_: Page type, template, layout variant
 
 **Rendered surface**:
-One instance of a Page architecture as a browser actually presents it, which is what usability verification opens, measures, and photographs. Usually a representative Canonical URL, but not always: two surfaces are reached by a press rather than an address — the collapsed navigation menu, and the Contents rail a reader opens where the margin has folded — and one architecture contributes two where it ships two materially different presentations.
+One instance of a Page architecture as a browser actually presents it, which is what usability verification opens, measures, and photographs. Usually a representative Canonical URL, but not always: three surfaces are reached by a press rather than an address — the collapsed navigation menu, the Contents rail a reader opens where the margin has folded, and the Layer a Keyboard page does not open with — and one architecture contributes two where it ships two materially different presentations.
 _Avoid_: Test page, sample route, screen
 
 **Page script**:

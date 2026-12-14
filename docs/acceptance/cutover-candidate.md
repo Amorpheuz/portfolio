@@ -44,14 +44,16 @@ which reports and never gates.
 
 Compare each Canonical URL against source revision `3d5c1731ece1a382cffd2051eec800462f6c31c6`
 for prose, headings, lists, code, links, images, metadata, and ordering. Tick a page when it
-has been compared, not when it has been opened. `/projects/chavi-viz`,
-`/projects/cot` and `/projects/pin` were authored after that revision and have nothing to
-compare against, so review them on their own for the same things. `/projects/chavi-viz` was
-also added after the cutover, so it is not part of the approved candidate.
+has been compared, not when it has been opened. `/uses/eave65`,
+`/projects/chavi-viz`, `/projects/cot` and `/projects/pin` were authored after that revision
+and have nothing to compare against, so review them on their own for the same things.
+`/uses/eave65` and `/projects/chavi-viz` were also added after the cutover, so they are not
+part of the approved candidate.
 
 - [x] `/`
 - [x] `/about`
 - [x] `/uses`
+- [x] `/uses/eave65`
 - [x] `/projects`
 - [x] `/posts`
 - [x] `/projects/admission-system`

@@ -84,8 +84,9 @@
 /*
  * How far below the header a page's first line starts: the design system's `space-96`
  * on the full frame, `space-48` once the margin folds, and `space-40` on a phone. Every
- * page reads it, whether it stacks sections or is a Published detail opening with its
- * way back, so no page starts closer to the header than another at the same width.
+ * page reads it, whether it stacks sections or opens with its way back, as a Published
+ * detail and a Keyboard page do, so no page starts closer to the header than another at
+ * the same width.
  */
 :root {
   --page-top: var(--space-96);
@@ -331,7 +332,8 @@
  *
  * The Published detail is deliberately not one of these. Its children space themselves,
  * so it sets no gap, and it opens with its "Back to ..." link rather than with the
- * title; it starts at the same `--page-top` all the same.
+ * title; it starts at the same `--page-top` all the same. Nor is the Keyboard page, which
+ * opens the same way.
  */
 .page-sections {
   display: flex;

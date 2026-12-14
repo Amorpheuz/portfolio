@@ -39,16 +39,34 @@ function requireImageWithAlt(document: { image?: string, imageAlt?: string }, co
   })
 }
 
-/** An off-site address the margin links to, followed as authored. */
-const marginLinkSchema = z.string().url().startsWith('https://')
+/** An off-site address a document's own fields link to, followed as authored. */
+const offSiteLinkSchema = z.string().url().startsWith('https://')
+
+/**
+ * A keyboard from the Uses page, at `/uses/<file name>`. Its layout and keymap are the
+ * two chavi-viz documents beside it, `<file name>.layout.json` and `.keymap.json`.
+ */
+export const keyboardSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  /** The strip under the title: what the board is made of, each with a short note. */
+  specs: z.array(z.object({
+    label: z.string().min(1),
+    value: z.string().min(1),
+    href: offSiteLinkSchema.optional(),
+    note: z.string().min(1)
+  }).strict()).min(1),
+  /** What each Layer holds, in the keymap's order. The page shows the chosen one's. */
+  layerNotes: z.array(z.string().min(1)).length(2)
+}).strict()
 
 /**
  * A project also says where its code and, if it has one, its running site live. The
  * Published detail links both from its margin; a post has neither.
  */
 export const projectSchema = publishedDocumentFields.extend({
-  sourceUrl: marginLinkSchema.optional(),
-  liveUrl: marginLinkSchema.optional()
+  sourceUrl: offSiteLinkSchema.optional(),
+  liveUrl: offSiteLinkSchema.optional()
 }).strict().superRefine(requireImageWithAlt)
 
 export const postSchema = publishedDocumentFields.superRefine(requireImageWithAlt)

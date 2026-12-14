@@ -1,5 +1,8 @@
 nodeVersion: 26.14.0
 minimumReleaseAge: 4320
+# Temporary: remove once 0.2.0 is three days old, after 2026-12-16 19:47 UTC.
+minimumReleaseAgeExclude:
+  - chavi-viz@0.2.0
 
 allowBuilds:
   '@parcel/watcher': false

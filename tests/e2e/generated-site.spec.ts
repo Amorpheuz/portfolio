@@ -1,7 +1,8 @@
 import { expect, test } from '../support/rendered-page'
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { canonicalOrigin, canonicalRoutes, publishedResumeDocuments } from '../../contracts/routes.contract'
 import { socialCardDirectory } from '../../contracts/social-card.contract'
+import { keymapOf, openFnLayer } from '../support/keyboard-layers'
 import { box, readingColumnOffset, subpixelTolerance, tokenColor } from '../support/layout'
 import { missingRouteSurface, newTabNotice, primaryNavigationLabels } from '../support/page-architectures'
 import { expectedTitleOf } from '../support/page-metadata'
@@ -54,6 +55,7 @@ const routes = [
   { path: '/', heading: `I’m Yash Dave, a senior software engineer at Harness${newTabNotice}.`, active: undefined },
   { path: '/about', heading: 'About me', active: 'About' },
   { path: '/uses', heading: 'Uses', active: 'Uses' },
+  { path: '/uses/eave65', heading: 'Swagkeys Eave65 Plus', active: 'Uses' },
   { path: '/projects', heading: 'Projects', active: 'Projects' },
   { path: '/posts', heading: 'Posts', active: 'Posts' }
 ]
@@ -1608,5 +1610,86 @@ test.describe('project figures', () => {
     await expect(figure).toHaveCount(1)
     await expect(figure.locator('figcaption')).toHaveCount(0)
     await expect(figure.locator('img')).toHaveAttribute('alt', 'Commiticons Demo')
+  })
+})
+
+test.describe('keyboard page', () => {
+  test('switches Layers from the keycaps, the keyboard and the Fn key on the board', async ({ page }) => {
+    await page.goto('/uses/eave65')
+
+    const keymap = keymapOf(page)
+    const [base, fn] = [keymap.getByRole('radio', { name: 'Base' }), keymap.getByRole('radio', { name: 'Fn' })]
+    const boundKeys = keymap.locator('.chavi-key:not([data-binding])').filter({ visible: true })
+
+    await expect(base).toBeChecked()
+    await expect(boundKeys).toHaveCount(68)
+    await expect(keymap.getByText('Letters, numbers and navigation')).toBeVisible()
+
+    // The line under the heading counts the keys Fn changes, so it has to match the keymap.
+    await keymap.locator('.chavi-tab', { hasText: 'Fn' }).click()
+    await expect(fn).toBeChecked()
+    await expect(boundKeys).toHaveCount(25)
+    await expect(keymap.getByText('25 keys: F-row, media, Unicode, lights')).toBeVisible()
+    await expect(keymap.getByText('Letters, numbers and navigation')).toBeHidden()
+
+    // The radio is hidden, so its keycap is what shows where the keyboard is.
+    await fn.press('ArrowLeft')
+    await expect(base).toBeChecked()
+    await expect(keymap.locator('.chavi-tab', { hasText: 'Base' })).toHaveCSS('outline-style', 'solid')
+
+    await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
+    await expect(fn).toBeChecked()
+  })
+
+  test('keeps its place on a phone when Fn on the board switches Layers', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/uses/eave65')
+
+    const keymap = keymapOf(page)
+    const tabs = keymap.locator('.chavi-tab')
+    const tabsAt = async () => await Promise.all([0, 1].map(async index => (await tabs.nth(index).boundingBox())!.x))
+    const before = await tabsAt()
+
+    await keymap.locator('.chavi-layer-link').filter({ visible: true }).click()
+    await expect(keymap.getByRole('radio', { name: 'Fn' })).toBeChecked()
+
+    // Fn as its own Layer draws it: the key that was just pressed.
+    await expect(keymap.locator('.chavi-key:has(.chavi-hold)').filter({ visible: true })).toBeInViewport({ ratio: 1 })
+    // The tabs stand outside the board, so they do not scroll away with it.
+    expect(await tabsAt()).toEqual(before)
+  })
+
+  test('tells its states apart when the system picks the colours', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    await page.goto('/uses/eave65')
+
+    const keymap = keymapOf(page)
+    const chosen = keymap.locator('.chavi-switch:checked + .chavi-tab')
+    const outlineOf = async (tab: Locator) => await tab.evaluate(cap => getComputedStyle(cap, '::before').borderTopWidth)
+
+    // The chosen tab is told by its heavier outline, and the ring is left to mean focus alone.
+    expect(await outlineOf(chosen)).not.toBe(await outlineOf(keymap.locator('.chavi-tab', { hasText: 'Fn' })))
+    await expect(chosen).toHaveCSS('outline-style', 'none')
+    await keymap.getByRole('radio', { name: 'Base' }).press('ArrowRight')
+    await expect(chosen).toHaveText('Fn')
+    await expect(chosen).toHaveCSS('outline-style', 'solid')
+
+    const colourOf = async (label: string) => await keymap.locator('.chavi-key')
+      .filter({ visible: true, hasText: label }).first().evaluate(key => getComputedStyle(key).color)
+
+    expect(await colourOf('Caps')).not.toBe(await colourOf('Linux'))
+  })
+
+  test('prints the whole board on A4 inside margins of an inch', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' })
+    await page.goto('/uses/eave65')
+
+    const printedWidth = async () =>
+      (await keymapOf(page).locator('.chavi-half').filter({ visible: true }).boundingBox())!.width
+
+    // A4 is 794px wide and the margins take 192px, then the page keeps its own gutters.
+    expect(await printedWidth()).toBeLessThanOrEqual(561)
+    await openFnLayer(page)
+    expect(await printedWidth()).toBeLessThanOrEqual(561)
   })
 })

@@ -40,6 +40,9 @@ describe('Migration manifest', () => {
       { source: 'src/pages/projects.mdx', target: 'app/pages/projects/index.vue', canonicalRoute: '/projects' },
       { source: 'src/pages/posts.mdx', target: 'app/pages/posts/index.vue', canonicalRoute: '/posts' }
     ])
+    expect(manifest.documents.keyboards).toEqual([
+      { target: 'content/keyboards/eave65.md', canonicalRoute: '/uses/eave65' }
+    ])
     expect(manifest.documents.projects).toEqual([
       { source: 'src/projects/admission-system.mdx', target: 'content/projects/admission-system.md', canonicalRoute: '/projects/admission-system' },
       { target: 'content/projects/chavi-viz.md', canonicalRoute: '/projects/chavi-viz' },
@@ -55,6 +58,7 @@ describe('Migration manifest', () => {
       '/',
       '/about',
       '/uses',
+      '/uses/eave65',
       '/projects',
       '/posts',
       '/projects/admission-system',
@@ -116,11 +120,11 @@ describe('Migration manifest', () => {
     ])
   })
 
-  it('represents all twenty-one authored documents', async () => {
+  it('represents all twenty-two authored documents', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
     const documents = manifestDocuments(manifest)
 
-    expect(documents).toHaveLength(21)
+    expect(documents).toHaveLength(22)
     expect(documents.map(document => document.canonicalRoute).toSorted())
       .toEqual([...manifest.canonicalRoutes].toSorted())
   })

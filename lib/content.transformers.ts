@@ -18,9 +18,9 @@ import { canonicalOrigin } from '../contracts/routes.contract'
  * committed file, which only a build can do. Keeping the whole rule at build time also
  * means the prerendered page and the hydrated one render one tree rather than two.
  *
- * The Uses page's definition lists are built here for the second of those reasons
- * alone: the rule needs nothing a browser lacks, but running it once at build time is
- * what keeps the prerendered page and the hydrated one the same tree.
+ * The definition lists of Uses and its Keyboard pages are built here for the second of
+ * those reasons alone: the rule needs nothing a browser lacks, but running it once at
+ * build time is what keeps the prerendered page and the hydrated one the same tree.
  *
  * Links that open a new tab are marked here too, and last, over whatever the other two
  * produced. It is here rather than in a rehype plugin because the parser builds the
@@ -29,8 +29,8 @@ import { canonicalOrigin } from '../contracts/routes.contract'
  * is already written, so the notice reaches the link and nothing else.
  */
 
-/** The one document whose lists are tool names and descriptions rather than prose. */
-const usesPage = 'pages/uses.md'
+/** The documents whose lists are names and descriptions rather than prose. */
+const isUsesDocument = (id: string) => id.endsWith('pages/uses.md') || id.startsWith('keyboards/')
 
 const publicDirectory = new URL('../public/', import.meta.url)
 
@@ -134,6 +134,15 @@ async function withFigures(nodes: BodyNode[]): Promise<BodyNode[]> {
   return value
 }
 
+/** The definition lists, with the document named in anything wrong with how it was written. */
+function withDefinitionLists(id: string, nodes: BodyNode[]): BodyNode[] {
+  try {
+    return sectionUsesDefinitions(nodes)
+  } catch (error) {
+    throw new Error(`${id}: ${(error as Error).message}`, { cause: error })
+  }
+}
+
 export default defineTransformer({
   name: 'published-content',
   extensions: ['.md'],
@@ -147,7 +156,7 @@ export default defineTransformer({
       return file
     }
 
-    const value = file.id.endsWith(usesPage) ? sectionUsesDefinitions(body.value) : await withFigures(body.value)
+    const value = isUsesDocument(file.id) ? withDefinitionLists(file.id, body.value) : await withFigures(body.value)
 
     return { ...file, body: { ...body, value: markNewTabLinks(value, canonicalOrigin) } }
   }

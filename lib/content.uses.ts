@@ -1,6 +1,7 @@
 /**
- * The Uses page's tool lists as the design system's DefinitionList: the tool's name in
- * a 176px column and the one line the author wrote about it beside.
+ * The tool lists of the Uses page, and the key lists of the Keyboard pages under it, as
+ * the design system's DefinitionList: the name in a 176px column and the one line the
+ * author wrote about it beside.
  *
  * The authored Markdown already says both — a bullet names the tool, a hyphen, then the
  * sentence — so the pairing is a rendering rule over the parsed body rather than a
@@ -19,7 +20,7 @@
 import { isElement } from './content.figures'
 import type { BodyElement, BodyNode } from './content.figures'
 
-/** A named section of the page; `app/pages/uses.vue` maps it onto `MarginSection`. */
+/** A named section of the page; `app/components/UsesDocument.vue` maps it onto `MarginSection`. */
 export const usesSectionTag = 'uses-section'
 
 /** What the margin calls the words the page opens with. */
@@ -73,7 +74,7 @@ function splitEntry(item: BodyElement, section: string) {
 
   if (at === -1) {
     throw new Error(
-      `A ${section} entry on the Uses page names nothing: every entry reads "Name${separator}description".`
+      `A ${section} entry names nothing: every entry reads "Name${separator}description".`
     )
   }
 
@@ -145,7 +146,7 @@ export function sectionUsesDefinitions(nodes: BodyNode[]): BodyNode[] {
       // sections from where they wrote it.
       if (closing.length) {
         throw new Error(
-          `The Uses page puts words between its sections, above ${name}: a section's own `
+          `There are words between two sections, above ${name}: a section's own `
           + 'words go under its name, and the page\'s closing words go after its last section.'
         )
       }

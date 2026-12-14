@@ -24,11 +24,16 @@ export interface TabStop {
  * The elements a visitor can reach with Tab, as the browser counts them. `tabIndex >= 0`
  * excludes the programmatic targets the shell uses — the main-content landmark takes
  * focus from the skip link but is not a stop on the way there.
+ *
+ * A radio group is one stop, at its checked radio, and the arrow keys move inside it. So a
+ * radio left unchecked beside a checked one is not a stop of its own.
  */
 export async function countTabbableElements(page: Page): Promise<number> {
   return await page.evaluate(() => Array
     .from(document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, [tabindex]'))
     .filter(element => element.tabIndex >= 0 && element.checkVisibility() && !element.matches(':disabled'))
+    .filter(element => !(element instanceof HTMLInputElement && element.type === 'radio' && !element.checked
+      && document.querySelector(`input[type="radio"][name="${CSS.escape(element.name)}"]:checked`)))
     .length)
 }
 

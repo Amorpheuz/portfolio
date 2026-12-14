@@ -59,7 +59,7 @@ export function socialCardAltPrefixOf(route: string): string {
 }
 
 /**
- * The exact title contract for all 21 Canonical URLs. Home carries the site identity
+ * The exact title contract for all 22 Canonical URLs. Home carries the site identity
  * alone; every other route suffixes it. A route absent from this map is a route whose
  * title nothing agreed on, so `expectedTitleOf` refuses it rather than falling back to
  * a shape check that any string ending in the suffix would satisfy.
@@ -68,6 +68,7 @@ const documentTitles: ReadonlyMap<string, string> = new Map([
   ['/', 'Yash Dave - Senior Software Engineer'],
   ['/about', 'About'],
   ['/uses', 'Uses'],
+  ['/uses/eave65', 'Swagkeys Eave65 Plus'],
   ['/projects', 'Projects'],
   ['/posts', 'Posts'],
   ['/projects/admission-system', 'University Admission System'],
