@@ -16,6 +16,14 @@
   ],
   "packageRules": [
     {
+      "description": "Minor and patch updates, lockfile-only ones included, arrive together in one pull request each Monday, so the lockfile changes once a week instead of in several pull requests that conflict with each other. Rules further down that name a group keep their own pull request. Security fixes don't wait: Renovate raises them as soon as an advisory shows up, each in its own pull request. Playwright stays apart because a browser update that breaks would hold back the whole group.",
+      "matchPackageNames": ["*", "!@playwright/test", "!playwright", "!playwright-core"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major",
+      "schedule": ["before 6am on monday"]
+    },
+    {
       "description": "devEngines.runtime and nodeVersion pin the same Node, so they move in one pull request.",
       "matchDepNames": ["node"],
       "groupName": "Node runtime"
