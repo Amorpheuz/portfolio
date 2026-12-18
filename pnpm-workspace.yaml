@@ -15,7 +15,7 @@ allowBuilds:
 # Each one stays within its current major version. Drop an entry once
 # the packages that pull it in require the fixed version themselves.
 overrides:
-  '@babel/core@7': ^7.29.6
+  '@babel/core@7': ^8.0.0
   brace-expansion@5: ^5.0.12
   cross-spawn@7: ^7.1.1
   js-yaml@4: ^4.3.2
