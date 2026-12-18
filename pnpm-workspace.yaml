@@ -12,8 +12,13 @@ allowBuilds:
   workerd: true
 
 # Security fixes for packages that other dependencies pull in.
-# Each one stays within its current major version. Drop an entry once
-# the packages that pull it in require the fixed version themselves.
+# Each one stays within its current major version unless the only fix is
+# in the next major, which Renovate's security updates can raise. Before
+# taking such a jump, check what pulls the package in. tar is one: only
+# @mapbox/node-pre-gyp pulls it in, through @vercel/nft, which uses
+# node-pre-gyp's version helpers and never loads tar, so tar 8's new API
+# doesn't reach the build. Drop an entry once the packages that pull it in
+# require the fixed version themselves.
 overrides:
   '@babel/core@7': ^7.29.6
   brace-expansion@5: ^5.0.12
