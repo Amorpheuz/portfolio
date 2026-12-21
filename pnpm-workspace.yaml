@@ -1,4 +1,4 @@
-nodeVersion: 26.15.0
+nodeVersion: 26.15.1
 minimumReleaseAge: 4320
 
 allowBuilds:
