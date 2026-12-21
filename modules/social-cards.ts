@@ -147,6 +147,8 @@ export default defineNuxtModule({
   },
   setup(_options, nuxt) {
     const fonts = resolveFaces()
+    // The renderer imports the list both as the default export and through `getFonts()`.
+    const fontsModule = () => `const fonts = ${JSON.stringify(fonts)}\nexport default fonts\nexport function getFonts() { return fonts }`
 
     // Both changes wait for every other module to finish, so this is the last word on
     // either whatever order the modules happen to load in.
@@ -155,7 +157,7 @@ export default defineNuxtModule({
       // adding to it is deliberate: a card is set in one family, so the whole answer is
       // stated here and no face the site never chose can reach one.
       nuxt.options.nitro.virtual = nuxt.options.nitro.virtual || {}
-      nuxt.options.nitro.virtual['#og-image/fonts'] = () => `export default ${JSON.stringify(fonts)}`
+      nuxt.options.nitro.virtual['#og-image/fonts'] = fontsModule
 
       /*
        * The renderer also publishes the two Inter files it falls back to when a build
@@ -170,6 +172,11 @@ export default defineNuxtModule({
     // Every card is drawn by the time prerendering is done, and nothing reads them
     // again afterwards, so this is the one moment they can be republished.
     nuxt.hook('nitro:init', (nitro) => {
+      // The renderer also swaps in its own font module for the prerender build, which
+      // is where every card is drawn, so the same answer has to be given there too.
+      nitro.hooks.hook('prerender:config', (prerenderConfig) => {
+        prerenderConfig.virtual = { ...prerenderConfig.virtual, '#og-image/fonts': fontsModule }
+      })
       nitro.hooks.hook('prerender:done', async () => {
         await publishCardsUnderTheirRouteNames(nitro.options.output.publicDir)
       })
