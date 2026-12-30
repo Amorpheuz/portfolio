@@ -200,11 +200,11 @@ importers:
   .:
     dependencies:
       '@fontsource/jetbrains-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource/noto-serif':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@iconify-json/lucide':
         specifier: ^1.2.144
         version: 1.2.167
@@ -869,11 +869,11 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@fontsource/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+  '@fontsource/jetbrains-mono@6.0.1':
+    resolution: {integrity: sha512-MDLianKJH5ftjBiobI6ZkzSiAbdjudgtSSw2EcNQcktx0mAYdhfcVa1fQIE91Fd0Ii9BU7kYCO1LlPbAZr6PKQ==}
 
-  '@fontsource/noto-serif@5.3.1':
-    resolution: {integrity: sha512-jcyHu5i85asa4Vy7wo80f54W1qHqc5fDon2xbxBkM3yRkVn4KEsuTAOXPmRbvTH3D7ZSASl0Hz5d7/I24yVjLA==}
+  '@fontsource/noto-serif@6.0.1':
+    resolution: {integrity: sha512-wQl79q0/bTFhUGS7kucXzkPYeHbnHQ0zngsdcxSDBOj92F0YSx39th9hoegsIcHELYhu2QpuuqlLHYTPWrkZNw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8023,9 +8023,9 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@6.0.3)
 
-  '@fontsource/jetbrains-mono@5.3.1': {}
+  '@fontsource/jetbrains-mono@6.0.1': {}
 
-  '@fontsource/noto-serif@5.3.1': {}
+  '@fontsource/noto-serif@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

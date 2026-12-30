@@ -20,8 +20,8 @@
     "upload:preview": "wrangler versions upload"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/noto-serif": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@fontsource/noto-serif": "^6.0.0",
     "@iconify-json/lucide": "^1.2.144",
     "@nuxt/content": "^3.16.2",
     "@nuxt/ui": "^4.11.3",
